@@ -1,0 +1,2519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Track Your Visa Request — SchengenVisaItinerary</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #F4F5F7;
+  --surface: #FFFFFF;
+  --surface-2: #F8F9FB;
+  --border: #E4E7EC;
+  --border-2: #EDF0F4;
+  --txt-1: #0F1728;
+  --txt-2: #4B5768;
+  --txt-3: #8A96A8;
+  --blue: #2563EB;
+  --blue-light: #EFF4FF;
+  --blue-mid: #BFDBFE;
+  --teal: #0D9488;
+  --teal-light: #F0FDFA;
+  --amber: #D97706;
+  --amber-light: #FFFBEB;
+  --rose: #E11D48;
+  --rose-light: #FFF1F2;
+  --violet: #7C3AED;
+  --violet-light: #F5F3FF;
+  --emerald: #059669;
+  --emerald-light: #ECFDF5;
+  --shadow-sm: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+  --shadow-md: 0 4px 12px rgba(15,23,42,0.08), 0 2px 4px rgba(15,23,42,0.04);
+  --shadow-lg: 0 10px 30px rgba(15,23,42,0.10), 0 4px 8px rgba(15,23,42,0.05);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-lg: 14px;
+  --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--txt-1);
+  min-height: 100vh;
+}
+button, input, select { font-family: inherit; }
+a { text-decoration: none; color: inherit; }
+
+/* Header */
+.site-header {
+  background: #0C1220;
+  color: white;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-logo {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.brand-name { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+.brand-sub { font-size: 10px; color: rgba(255,255,255,0.5); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.05em; }
+.header-link { font-size: 13px; color: rgba(255,255,255,0.65); transition: color var(--transition); }
+.header-link:hover { color: white; }
+
+/* Layout */
+.page-wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+.page-title {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.page-title span { font-style: italic; color: var(--blue); }
+.page-subtitle { font-size: 14px; color: var(--txt-3); margin-bottom: 28px; }
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+.card-title {
+  font-size: 11px; font-weight: 800;
+  color: var(--txt-3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+
+/* Lookup form */
+.lookup-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.form-group { flex: 1; min-width: 180px; }
+.form-label { display: block; font-size: 12px; font-weight: 600; color: var(--txt-2); margin-bottom: 6px; }
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  background: white;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.form-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 13px; font-weight: 600;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.btn-primary { background: var(--blue); color: white; box-shadow: 0 1px 3px rgba(37,99,235,0.3); }
+.btn-primary:hover { background: #1D4ED8; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,99,235,0.35); }
+.btn-secondary { background: white; color: var(--txt-1); border: 1.5px solid var(--border); }
+.btn-secondary:hover { background: var(--bg); }
+.btn-sm { padding: 7px 14px; font-size: 12px; }
+.demo-hint {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--blue-light);
+  border: 1px solid var(--blue-mid);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: #1E40AF;
+  line-height: 1.55;
+}
+.demo-hint strong { font-weight: 700; }
+.demo-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  margin: 2px 4px 2px 0;
+  background: white;
+  border: 1px solid var(--blue-mid);
+  border-radius: 99px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.demo-chip:hover { background: #DBEAFE; }
+
+/* Badges */
+.badge {
+  display: inline-flex; align-items: center;
+  font-size: 11px; font-weight: 700;
+  padding: 3px 10px; border-radius: 99px;
+}
+.badge-progress { background: var(--amber-light); color: var(--amber); }
+.badge-pending { background: var(--violet-light); color: var(--violet); }
+.badge-paid { background: #EFF8FF; color: #0369A1; }
+.badge-completed { background: var(--emerald-light); color: var(--emerald); }
+.badge-cancelled { background: var(--rose-light); color: var(--rose); }
+.badge-inactive { background: var(--bg); color: var(--txt-3); }
+
+/* Summary bar */
+.rt-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.rt-summary-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.rt-summary-card--visa { border-color: var(--blue-mid); background: var(--blue-light); }
+.rt-summary-card--payment { border-color: #A7F3D0; background: var(--emerald-light); }
+.rt-summary-label { font-size: 9px; font-weight: 700; color: var(--txt-3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.rt-summary-value { font-size: 14px; font-weight: 700; color: var(--txt-1); }
+.rt-summary-desc { font-size: 11px; color: var(--txt-3); margin-top: 6px; line-height: 1.4; }
+.rt-summary-meta { font-size: 11px; color: #1E40AF; margin-top: 6px; line-height: 1.4; }
+.rt-summary-outcome { font-size: 11px; margin-top: 6px; line-height: 1.4; font-weight: 600; }
+.rt-summary-outcome--agent { color: #065F46; }
+.rt-summary-outcome--customer { color: #1D4ED8; }
+.rt-summary-stack { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.rt-summary-full { grid-template-columns: 1fr !important; }
+.rt-journey-label { font-size: 11px; font-weight: 700; color: var(--txt-3); text-transform: uppercase; letter-spacing: 0.06em; margin: 4px 0 8px; }
+
+/* Stepper */
+.customer-request-stepper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 16px 0 8px;
+  position: relative;
+}
+.customer-request-stepper::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  background: var(--border);
+  z-index: 0;
+}
+.customer-request-step {
+  text-align: center;
+  flex: 1;
+  font-size: 9px;
+  color: var(--txt-3);
+  position: relative;
+  z-index: 1;
+  padding: 0 2px;
+}
+.customer-request-step .crs-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  margin: 0 auto 6px;
+  background: var(--border);
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px var(--border);
+}
+.customer-request-step.done .crs-dot { background: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+.customer-request-step.done { color: var(--txt-2); }
+.customer-request-step.current .crs-dot {
+  background: var(--amber);
+  box-shadow: 0 0 0 3px rgba(217,119,6,0.25), 0 0 0 1px var(--amber);
+}
+.customer-request-step.current { color: var(--txt-1); font-weight: 700; }
+
+.status-message {
+  padding: 14px 16px;
+  background: var(--emerald-light);
+  border: 1px solid #A7F3D0;
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: #065F46;
+  line-height: 1.5;
+  margin: 16px 0;
+}
+.status-message.warn { background: var(--amber-light); border-color: #FDE68A; color: #92400E; }
+.status-message.info { background: var(--blue-light); border-color: var(--blue-mid); color: #1E40AF; }
+.status-message.error { background: var(--rose-light); border-color: #FECACA; color: #991B1B; }
+
+/* Alerts */
+.request-alert {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 1.45;
+  margin-bottom: 8px;
+  border: 1px solid;
+}
+.request-alert--action { background: #FFF7ED; border-color: #FED7AA; color: #9A3412; }
+.request-alert--info { background: var(--blue-light); border-color: var(--blue-mid); color: #1E40AF; }
+.request-alert--warning { background: var(--amber-light); border-color: #FDE68A; color: #92400E; }
+.request-alert--error { background: var(--rose-light); border-color: #FECACA; color: #991B1B; }
+.request-alert--success { background: var(--emerald-light); border-color: #A7F3D0; color: #065F46; }
+.congrats-banner {
+  padding: 18px 20px;
+  background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+  border: 1.5px solid #6EE7B7;
+  border-radius: var(--radius-lg);
+  margin-bottom: 20px;
+}
+.congrats-banner h2 { font-size: 18px; font-weight: 800; color: #065F46; margin-bottom: 6px; }
+.congrats-banner p { font-size: 14px; color: #047857; line-height: 1.55; }
+.review-card { background: white; border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 20px; }
+.review-service-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border-2); font-size: 13px; }
+.review-service-row:last-child { border-bottom: none; }
+.star-rating { display: inline-flex; gap: 4px; }
+.star-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: #E5E7EB; padding: 0; line-height: 1; transition: color 0.12s, transform 0.12s; }
+.star-btn.on, .star-btn:hover { color: #F59E0B; }
+.star-btn:hover { transform: scale(1.1); }
+.review-thanks { text-align: center; padding: 24px; background: var(--emerald-light); border: 1px solid #A7F3D0; border-radius: var(--radius-lg); margin-bottom: 20px; }
+.review-thanks-icon { font-size: 36px; margin-bottom: 8px; }
+.outcome-card {
+  background: white;
+  border: 1.5px solid #FED7AA;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.outcome-card.granted-theme { border-color: #A7F3D0; background: linear-gradient(180deg, #F0FDF4 0%, white 40%); }
+.outcome-card.rejected-theme { border-color: #FECACA; background: linear-gradient(180deg, #FFF1F2 0%, white 40%); }
+.outcome-option-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.outcome-option {
+  flex: 1;
+  min-width: 140px;
+  padding: 14px 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: white;
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--transition);
+}
+.outcome-option:hover { border-color: var(--blue-mid); }
+.outcome-option.selected { border-color: var(--blue); background: var(--blue-light); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+.outcome-option.selected.granted { border-color: var(--emerald); background: var(--emerald-light); box-shadow: 0 0 0 3px rgba(5,150,105,0.12); }
+.outcome-option.selected.rejected { border-color: var(--rose); background: var(--rose-light); box-shadow: 0 0 0 3px rgba(225,29,72,0.1); }
+.outcome-option-icon { font-size: 24px; margin-bottom: 6px; }
+.outcome-option-label { font-size: 13px; font-weight: 700; }
+.outcome-rejection-panel,
+.outcome-granted-panel {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: var(--radius);
+}
+.outcome-rejection-panel {
+  background: #FFF1F2;
+  border: 1px solid #FECACA;
+}
+.outcome-granted-panel {
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+}
+.outcome-panel-title { font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+.outcome-rejection-panel .outcome-panel-title { color: #991B1B; }
+.outcome-granted-panel .outcome-panel-title { color: #065F46; }
+.file-upload-zone {
+  margin-top: 10px;
+  padding: 16px;
+  border: 2px dashed #FECACA;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 12px;
+  color: var(--txt-3);
+  cursor: pointer;
+  background: white;
+  transition: border-color var(--transition);
+}
+.file-upload-zone:hover { border-color: var(--rose); }
+.file-upload-zone.has-file { border-color: var(--emerald); background: var(--emerald-light); color: #065F46; }
+.outcome-deadline {
+  font-size: 12px;
+  color: #92400E;
+  padding: 8px 12px;
+  background: var(--amber-light);
+  border: 1px solid #FDE68A;
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+  line-height: 1.45;
+}
+
+/* Services list */
+.service-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-2);
+  font-size: 13px;
+}
+.service-row:last-child { border-bottom: none; }
+.service-icon { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.service-icon.flight { background: var(--blue-light); }
+.service-icon.hotel { background: var(--violet-light); }
+.service-icon.insurance { background: var(--teal-light); }
+.service-icon.visa { background: var(--emerald-light); }
+.service-icon.doc { background: var(--amber-light); }
+.service-name { flex: 1; font-weight: 500; }
+.service-status { font-size: 12px; color: var(--txt-3); font-weight: 600; }
+.service-status.ready { color: var(--emerald); }
+.service-status.pending { color: var(--amber); }
+.service-status.cancelled { color: var(--rose); }
+
+/* Travel documentation (customer view) */
+.td-request-banner { padding: 12px 14px; background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%); border: 1px solid #BFDBFE; border-radius: 10px; margin-bottom: 14px; }
+.td-request-title { font-size: 10px; font-weight: 800; color: #1D4ED8; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.td-request-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.td-request-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px; font-size: 11.5px; font-weight: 700; border: 1px solid; }
+.td-request-chip.flight { background: #EFF4FF; border-color: #93C5FD; color: #1D4ED8; }
+.td-request-chip.hotel { background: #F5F3FF; border-color: #C4B5FD; color: #6D28D9; }
+.td-request-chip.insurance { background: #F0FDFA; border-color: #5EEAD4; color: #0F766E; }
+.td-detail-card { background: white; border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+.td-detail-card.flight { border-top: 3px solid #2563EB; }
+.td-detail-card.hotel { border-top: 3px solid #7C3AED; }
+.td-detail-card.insurance { border-top: 3px solid #0D9488; }
+.td-detail-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 14px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border-2); flex-wrap: wrap; }
+.td-detail-header-left { display: flex; align-items: flex-start; gap: 12px; flex: 1; min-width: 0; }
+.td-detail-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.td-detail-icon.flight { background: var(--blue-light); }
+.td-detail-icon.hotel { background: var(--violet-light); }
+.td-detail-icon.insurance { background: var(--teal-light); }
+.td-detail-name { font-size: 14px; font-weight: 800; color: var(--txt-1); }
+.td-detail-sub { font-size: 11px; color: var(--txt-3); margin-top: 3px; line-height: 1.4; }
+.td-detail-body { padding: 14px 16px; }
+.td-field-group { margin-bottom: 12px; }
+.td-field-group:last-child { margin-bottom: 0; }
+.td-field-group-title { font-size: 9.5px; font-weight: 800; color: var(--txt-3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border-2); }
+.td-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.td-info-item { font-size: 12px; }
+.td-info-item.full { grid-column: 1 / -1; }
+.td-info-label { font-size: 10px; font-weight: 700; color: var(--txt-3); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+.td-info-value { font-weight: 600; color: var(--txt-1); word-break: break-word; }
+.td-info-value.muted { color: var(--txt-3); font-weight: 500; }
+.td-info-value.warn { color: #DC2626; }
+.services-section-head { font-size: 11px; font-weight: 800; color: var(--txt-2); text-transform: uppercase; letter-spacing: 0.05em; margin: 16px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border-2); }
+.services-section-head:first-of-type { margin-top: 0; }
+@media (max-width: 520px) { .td-info-grid { grid-template-columns: 1fr; } }
+.rt-doc-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.rt-doc-tab { padding: 8px 14px; font-size: 12px; font-weight: 600; color: var(--txt-3); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; font-family: inherit; margin-bottom: -1px; }
+.rt-doc-tab:hover { color: var(--txt-1); }
+.rt-doc-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+.rt-doc-tab-panel { display: none; }
+.rt-doc-tab-panel.active { display: block; }
+.cust-upload-card { background: white; border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+.cust-upload-card.flight { border-top: 3px solid #2563EB; }
+.cust-upload-card.hotel { border-top: 3px solid #7C3AED; }
+.cust-upload-card.insurance { border-top: 3px solid #0D9488; }
+.cust-upload-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border-2); }
+.cust-upload-body { padding: 14px 16px; }
+.cust-upload-status { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
+.cust-upload-status.done { background: var(--emerald-light); color: #065F46; }
+.cust-upload-status.pending { background: var(--amber-light); color: #92400E; }
+.cust-upload-card.doc { border-top: 3px solid #1D4ED8; }
+.visa-letters-note { padding: 10px 12px; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; font-size: 12.5px; color: #1E40AF; line-height: 1.5; margin-bottom: 12px; }
+.agent-delivered-file { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 8px; font-size: 12px; color: #065F46; margin-top: 8px; }
+.vl-doc-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 16px; background: white; border: 1.5px solid var(--border); border-radius: 10px; margin-bottom: 8px; }
+.vl-doc-info { flex: 1; min-width: 0; }
+.vl-doc-title { font-weight: 800; font-size: 14px; color: var(--txt-1); line-height: 1.3; }
+.vl-doc-sub { font-size: 11px; color: var(--txt-3); margin-top: 2px; }
+.vl-doc-status { font-size: 12px; color: var(--txt-2); margin-top: 8px; }
+.vl-doc-status strong { font-weight: 700; color: var(--txt-1); }
+.vl-doc-status.ready strong { color: #065F46; }
+.vl-doc-status.pending strong { color: #92400E; }
+.vl-doc-extra { font-size: 11px; margin-top: 6px; }
+.vl-doc-extra a { color: var(--blue); font-weight: 600; text-decoration: none; }
+.vl-doc-extra a:hover { text-decoration: underline; }
+.vl-upload-btn { flex-shrink: 0; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--txt-2); cursor: pointer; transition: border-color 0.15s, background 0.15s, color 0.15s; }
+.vl-upload-btn:hover { border-color: var(--blue); color: var(--blue); background: #EFF6FF; }
+.vl-upload-btn.active { border-color: var(--blue); color: var(--blue); background: #EFF6FF; }
+.vl-doc-upload-panel { padding: 12px 16px 14px; margin: -4px 0 8px; background: var(--surface-2); border: 1.5px solid var(--border); border-top: none; border-radius: 0 0 10px 10px; }
+.vl-doc-ask { margin-top: 10px; padding: 10px 12px; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; }
+.vl-doc-ask-q { font-size: 12px; font-weight: 600; color: #1E40AF; margin-bottom: 8px; }
+.vl-doc-ask-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.vl-doc-ask-btns .btn { font-size: 11px; padding: 6px 12px; }
+.vl-doc-self-note { font-size: 11px; color: #1D4ED8; margin-top: 6px; font-weight: 600; }
+.external-travel-note { padding: 12px 14px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: var(--radius-sm); font-size: 13px; color: #92400E; line-height: 1.55; margin-bottom: 14px; }
+
+/* Post-interview */
+.post-interview-list { display: flex; flex-direction: column; gap: 10px; }
+.post-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+.post-item.done { border-color: #A7F3D0; background: var(--emerald-light); }
+.post-item.pending { border-color: #FDE68A; background: var(--amber-light); }
+.post-item-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.post-item-title { font-weight: 700; margin-bottom: 2px; }
+.post-item-desc { font-size: 12px; color: var(--txt-3); line-height: 1.4; }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 20px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px; top: 6px; bottom: 6px;
+  width: 2px;
+  background: var(--border);
+}
+.timeline-item {
+  position: relative;
+  padding: 0 0 18px 16px;
+  font-size: 13px;
+}
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -19px; top: 5px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px var(--border);
+}
+.timeline-item:first-child::before { background: var(--amber); box-shadow: 0 0 0 1px var(--amber); }
+.timeline-date { font-size: 11px; color: var(--txt-3); margin-bottom: 2px; }
+.timeline-title { font-weight: 600; color: var(--txt-1); }
+.timeline-detail { font-size: 12px; color: var(--txt-3); margin-top: 2px; }
+
+/* Ref header */
+.ref-header { margin-bottom: 20px; }
+.ref-code { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--blue); font-weight: 600; }
+.ref-meta { font-size: 13px; color: var(--txt-3); margin-top: 4px; }
+.ref-meta span { margin-right: 12px; }
+
+.hidden { display: none !important; }
+.error-box {
+  padding: 14px 16px;
+  background: var(--rose-light);
+  border: 1px solid #FECACA;
+  border-radius: var(--radius);
+  color: #991B1B;
+  font-size: 13px;
+  margin-top: 12px;
+}
+.svi-banner {
+  padding: 12px 14px;
+  background: var(--emerald-light);
+  border: 1px solid #86EFAC;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: #166534;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--emerald);
+  background: var(--emerald-light);
+  border: 1px solid #A7F3D0;
+  padding: 4px 10px;
+  border-radius: 99px;
+  margin-left: 8px;
+}
+.live-badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.booking-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.booking-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+.booking-chip:hover { border-color: var(--blue); background: var(--blue-light); }
+.booking-chip-code { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--blue); }
+.booking-chip-meta { color: var(--txt-3); font-size: 11px; }
+.admin-link { font-size: 12px; color: var(--blue); font-weight: 600; }
+.admin-link:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .rt-summary-grid { grid-template-columns: 1fr; }
+  .customer-request-stepper { overflow-x: auto; padding-bottom: 4px; }
+  .customer-request-step { min-width: 52px; font-size: 8px; }
+  .lookup-form { flex-direction: column; }
+  .form-group { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <div class="brand-logo">✈</div>
+    <div>
+      <div class="brand-name">SchengenVisaItinerary</div>
+      <div class="brand-sub">CUSTOMER PORTAL</div>
+    </div>
+  </div>
+  <a href="cursor.html" class="header-link">Admin panel</a>
+  <a href="#" class="header-link" onclick="showLookup(); return false;" style="margin-left:16px;">Track another request</a>
+</header>
+
+<main class="page-wrap">
+
+  <!-- Lookup -->
+  <section id="lookup-section">
+    <h1 class="page-title">Track your <span>visa request</span></h1>
+    <p class="page-subtitle">Enter your request code from the admin panel to see live status updates.</p>
+
+    <div class="card">
+      <div class="card-title">Find your request</div>
+      <form class="lookup-form" id="lookup-form" onsubmit="handleLookup(event)">
+        <div class="form-group" style="flex:2;">
+          <label class="form-label" for="ref-input">Request code</label>
+          <input type="text" id="ref-input" class="form-input" placeholder="e.g. SVS-12345" autocomplete="off"/>
+        </div>
+        <button type="submit" class="btn btn-primary">View status</button>
+      </form>
+      <div id="lookup-error" class="error-box hidden"></div>
+      <div class="demo-hint" id="available-bookings-hint">
+        <strong>Available requests</strong> — synced from <a href="cursor.html" class="admin-link">admin panel</a>. Click a code to view:
+        <div class="booking-list" id="available-bookings-list"><span style="color:var(--txt-3);font-size:12px;">Loading…</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status view -->
+  <section id="status-section" class="hidden">
+    <div class="ref-header">
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+        <h1 class="page-title" style="font-size:22px;margin-bottom:0;">Your Visa Request</h1>
+        <span class="live-badge" id="live-badge">Live sync</span>
+      </div>
+      <div class="ref-code" id="display-ref"></div>
+      <div class="ref-meta" id="display-meta"></div>
+    </div>
+    <div id="status-content"></div>
+  </section>
+
+</main>
+
+<script>
+/* ── Constants (aligned with cursor.html / VISA-REQUEST-TRACKING-FLOW.md) ── */
+const REQUEST_MAIN_PATH = ['CREATED','UNDER_REVIEW','ASSIGNED','IN_PROGRESS','DOCUMENTS_SENT','AWAITING_INTERVIEW','INTERVIEW_DONE','POST_INTERVIEW','COMPLETED'];
+const REQUEST_STATUS_META = {
+  CREATED:{label:'Created',badge:'badge-inactive',desc:'Your request has been submitted'},
+  UNDER_REVIEW:{label:'Under Review',badge:'badge-progress',desc:'Our team is checking your details'},
+  NEED_INFO:{label:'Need Info',badge:'badge-pending',desc:'We need more information from you'},
+  ASSIGNED:{label:'Assigned',badge:'badge-progress',desc:'A specialist is assigned to your case'},
+  IN_PROGRESS:{label:'In Progress',badge:'badge-pending',desc:'We are preparing your documents'},
+  DOCUMENTS_SENT:{label:'Documents Sent',badge:'badge-paid',desc:'Your documents have been delivered'},
+  AWAITING_INTERVIEW:{label:'Awaiting Interview',badge:'badge-progress',desc:'Please attend your visa interview'},
+  INTERVIEW_DONE:{label:'Interview Done',badge:'badge-paid',desc:'Interview completed — next steps in progress'},
+  POST_INTERVIEW:{label:'Post-Interview',badge:'badge-pending',desc:'Final steps after your interview'},
+  COMPLETED:{label:'Completed',badge:'badge-completed',desc:'Your request is fully complete'},
+  CANCELLED:{label:'Cancelled',badge:'badge-cancelled',desc:'This request was cancelled'},
+  REQUEST_REFUND:{label:'Refund Requested',badge:'badge-progress',desc:'Your refund request is being processed'},
+  REFUNDED:{label:'Refunded',badge:'badge-inactive',desc:'Refund has been processed'},
+  VISA_REJECTED:{label:'Visa Rejected',badge:'badge-cancelled',desc:'Visa was not granted by the embassy'},
+};
+const CUSTOMER_STEP_LABELS = ['Create','Review','Assign','Work','Docs Sent','Interview','Interview Done','Post-Interview','Complete'];
+const CUSTOMER_STATUS_MESSAGES = {
+  CREATED:'Your request has been received. Our team will review it shortly.',
+  UNDER_REVIEW:'We are reviewing your request details.',
+  NEED_INFO:'We need more information from you. Please check your email or contact us.',
+  ASSIGNED:'Your request has been assigned to a specialist.',
+  IN_PROGRESS:'We are preparing your documents and services.',
+  DOCUMENTS_SENT:'Your documents are ready and have been sent to you.',
+  AWAITING_INTERVIEW:'Please attend your visa interview as scheduled.',
+  INTERVIEW_DONE:'Thank you — we are processing post-interview steps.',
+  POST_INTERVIEW:'We are completing final steps after your visa interview.',
+  COMPLETED:'Your request is complete. Thank you for choosing SchengenVisaItinerary.',
+  CANCELLED:'This request has been cancelled.',
+  REQUEST_REFUND:'Your refund request is being processed.',
+  REFUNDED:'Your refund has been processed.',
+  VISA_REJECTED:'We are assisting with next steps after visa rejection.',
+  REQUEST_REFUND:'Your refund request is being processed.',
+  REFUNDED:'Your refund has been processed.',
+};
+const SERVICE_STATUS_LABEL = {PENDING:'Pending',IN_PROGRESS:'In Progress',READY:'Ready',SENT:'Docs Sent',NEEDS_ATTENTION:'Needs Attention',RENEWED:'Renewed',CANCELLED:'Cancelled',NOT_REQUIRED:'Not Required'};
+const SERVICE_STATUS_ICON = {PENDING:'○',IN_PROGRESS:'◑',READY:'✓',SENT:'✉',NEEDS_ATTENTION:'⚠',RENEWED:'↺',CANCELLED:'✕',NOT_REQUIRED:'—'};
+function isItemDeliveredToCustomer(st){ return st === 'SENT' || st === 'READY'; }
+function isItemInPreparation(st){ return st === 'IN_PROGRESS' || st === 'PENDING' || st === 'NEEDS_ATTENTION'; }
+function isDocNotRequired(doc){
+  const s = String(doc?.status || '').trim().toUpperCase().replace(/\s+/g, '_');
+  return s === 'NOT_REQUIRED';
+}
+function getDeliverableServiceItems(b){
+  const rt = b.requestTracking || {};
+  const items = [];
+  const tItems = getEffectiveTravelDocItems(b);
+  if(tItems.flight && rt.reservations?.flight?.status !== 'NOT_REQUIRED')
+    items.push({label:'Flight Itinerary',status:rt.reservations.flight.status,type:'flight'});
+  if(tItems.hotel && rt.reservations?.hotel?.status !== 'NOT_REQUIRED')
+    items.push({label:'Hotel Reservation',status:rt.reservations.hotel.status,type:'hotel'});
+  if(tItems.insurance && rt.reservations?.insurance?.status !== 'NOT_REQUIRED')
+    items.push({label:'Travel Medical Insurance',status:rt.reservations.insurance.status,type:'insurance'});
+  if(rt.visaServices?.appointment?.status !== 'NOT_REQUIRED')
+    items.push({label:'Visa Appointment Booking',status:rt.visaServices.appointment.status,type:'appointment',datetime:rt.visaServices.appointment.datetime});
+  if(rt.visaServices?.application?.status !== 'NOT_REQUIRED')
+    items.push({label:'Visa Application',status:rt.visaServices.application.status,type:'application'});
+  (rt.documents||[]).forEach(d => {
+    if(!isDocNotRequired(d)) items.push({label:d.label,status:d.status,type:'doc'});
+  });
+  return items;
+}
+function getIndividualDocsSummary(b){
+  const active = getDeliverableServiceItems(b);
+  const sent = active.filter(i => isItemDeliveredToCustomer(i.status)).length;
+  const inPrep = active.filter(i => isItemInPreparation(i.status)).length;
+  return {total:active.length,sent,inPrep,allSent:active.length>0&&sent===active.length,anySent:sent>0,anyInPrep:inPrep>0};
+}
+const WORKFLOW_TERMINAL_STATUSES = ['COMPLETED','CANCELLED','REFUNDED','REQUEST_REFUND','VISA_REJECTED'];
+const WORKFLOW_DOC_PREP_STATUSES = ['PENDING','IN_PROGRESS','READY','NEEDS_ATTENTION'];
+const WORKFLOW_DOC_DELIVERED_STATUSES = ['SENT','NOT_REQUIRED'];
+const WORKFLOW_PHASE_RULES = {
+  CREATED:{blockUploads:false,blockDocRegression:false,blockCustomerOptIn:false,readOnly:false},
+  UNDER_REVIEW:{blockUploads:false,blockDocRegression:false,blockCustomerOptIn:false,readOnly:false},
+  NEED_INFO:{blockUploads:false,blockDocRegression:false,blockCustomerOptIn:false,readOnly:false},
+  ASSIGNED:{blockUploads:false,blockDocRegression:false,blockCustomerOptIn:false,readOnly:false},
+  IN_PROGRESS:{blockUploads:false,blockDocRegression:false,blockCustomerOptIn:false,readOnly:false},
+  DOCUMENTS_SENT:{blockUploads:'fix_only',blockDocRegression:true,blockCustomerOptIn:true,readOnly:false},
+  AWAITING_INTERVIEW:{blockUploads:true,blockDocRegression:true,blockCustomerOptIn:true,requiresVisaScheduled:true,readOnly:false},
+  INTERVIEW_DONE:{blockUploads:true,blockDocRegression:true,blockCustomerOptIn:true,readOnly:false},
+  POST_INTERVIEW:{blockUploads:true,blockDocRegression:true,blockCustomerOptIn:true,readOnly:false},
+  COMPLETED:{blockUploads:true,blockDocRegression:true,blockCustomerOptIn:true,readOnly:true}
+};
+function getWorkflowPhaseRules(requestStatus){
+  if(WORKFLOW_TERMINAL_STATUSES.includes(requestStatus))
+    return {blockUploads:true,blockDocRegression:true,blockCustomerOptIn:true,readOnly:true};
+  return WORKFLOW_PHASE_RULES[requestStatus] || {blockUploads:false,blockDocRegression:false,blockCustomerOptIn:false,readOnly:false};
+}
+function docsReadyForDocumentsSent(b){
+  const items = getDeliverableServiceItems(b);
+  if(!items.length) return true;
+  return items.every(i => WORKFLOW_DOC_DELIVERED_STATUSES.includes(i.status));
+}
+function getWorkflowUploadPolicy(b){
+  const rt = b.requestTracking || {};
+  const rules = getWorkflowPhaseRules(rt.requestStatus);
+  if(rules.readOnly || rules.blockUploads === true)
+    return {agentLetters:false,agentTravel:false,customerLetters:false,customerOptIn:false};
+  if(rules.blockUploads === 'fix_only')
+    return {agentLetters:'fix_only',agentTravel:'fix_only',customerLetters:false,customerOptIn:!rules.blockCustomerOptIn};
+  const idx = requestStatusIndex(rt.requestStatus);
+  const docsSentIdx = requestStatusIndex('DOCUMENTS_SENT');
+  if(idx >= 0 && docsSentIdx >= 0 && idx >= docsSentIdx)
+    return {agentLetters:false,agentTravel:false,customerLetters:false,customerOptIn:false};
+  return {agentLetters:true,agentTravel:true,customerLetters:true,customerOptIn:true};
+}
+function isCustomerWorkflowLocked(b){
+  const policy = getWorkflowUploadPolicy(b);
+  return !policy.customerLetters && !policy.customerOptIn;
+}
+function getEffectiveCustomerStepIndex(b){
+  const rt = b.requestTracking || {};
+  const map = ['CREATED','UNDER_REVIEW','ASSIGNED','IN_PROGRESS','DOCUMENTS_SENT','AWAITING_INTERVIEW','INTERVIEW_DONE','POST_INTERVIEW','COMPLETED'];
+  let idx = map.indexOf(rt.requestStatus);
+  if(rt.requestStatus === 'VISA_REJECTED') idx = 5;
+  if(rt.requestStatus === 'NEED_INFO') idx = 1;
+  if(idx < 0) idx = 0;
+  const sum = getIndividualDocsSummary(b);
+  if(sum.allSent && idx < 4) idx = 4;
+  else if(sum.anySent && !sum.allSent && idx < 4) idx = 4;
+  else if(sum.anyInPrep && !sum.anySent && idx < 3) idx = 3;
+  return idx;
+}
+function customerServiceStatusClass(st){
+  if(st === 'SENT') return 'ready';
+  if(st === 'READY') return 'ready';
+  if(st === 'CANCELLED') return 'cancelled';
+  return 'pending';
+}
+function customerServiceStatusLabel(st){
+  if(st === 'SENT') return 'Docs Sent';
+  if(st === 'READY') return 'Ready';
+  return SERVICE_STATUS_LABEL[st] || st;
+}
+const VISA_STATUS_LABEL = {SCHEDULED:'Scheduled',REJECTED:'Rejected',GRANTED:'Granted',REAPPLY:'Reapply','N/A':'Not set'};
+const VISA_STATUS_CLASS = {SCHEDULED:'badge-progress',REJECTED:'badge-cancelled',GRANTED:'badge-completed',REAPPLY:'badge-inactive'};
+const REJECTION_REASON_PRESETS = ['Insufficient financial documents','Travel history concerns','Incomplete application','Employment verification failed','Previous visa refusal','Embassy did not specify','Other'];
+const OUTCOME_RESPONSE_DAYS = 15;
+let pendingRejectionDoc = null;
+let selectedCustomerOutcome = null;
+const PAYMENT_LABEL = {
+  NEW:'New',IN_PROGRESS:'In Progress',PAYMENT_PENDING:'Payment Pending',
+  PAYMENT_COMPLETED:'Paid',COMPLETED:'Completed',CANCELLED:'Cancelled'
+};
+const SVS_BOOKINGS_KEY = 'svs_bookings';
+const SVS_BOOKINGS_TS_KEY = 'svs_bookings_updated';
+const TD_PKG_ICONS = {
+  FLIGHT_ONLY:['flight'], HOTEL_ONLY:['hotel'], INSURANCE_ONLY:['insurance'],
+  FLIGHT_HOTEL:['flight','hotel'], HOTEL_INSURANCE:['hotel','insurance'],
+  FLIGHT_INSURANCE:['flight','insurance'], COMPLETE:['flight','hotel','insurance']
+};
+const TRAVEL_DOC_ITEM_LABELS = {flight:'Flight itinerary for visa',hotel:'Hotel confirmation for visa',insurance:'Travel medical insurance for visa'};
+const TRAVEL_DOC_ITEM_KEYS = ['flight','hotel','insurance'];
+const TRAVEL_DOC_META = {
+  flight:{icon:'✈',title:'Flight Itinerary'},
+  hotel:{icon:'🏨',title:'Hotel Reservation'},
+  insurance:{icon:'🛡',title:'Travel Medical Insurance'}
+};
+const TRAVEL_DOC_PACKAGES = {
+  FLIGHT_ONLY:{label:'Flight Itinerary for Visa'},
+  HOTEL_ONLY:{label:'Hotel Confirmation for Visa'},
+  INSURANCE_ONLY:{label:'Travel Medical Insurance for Visa'},
+  FLIGHT_HOTEL:{label:'Flight + Hotel Package for Visa'},
+  HOTEL_INSURANCE:{label:'Hotel + Insurance Package for Visa'},
+  FLIGHT_INSURANCE:{label:'Flight + Insurance Package for Visa'},
+  COMPLETE:{label:'Complete Travel Document Package'}
+};
+const DOCUMENT_TYPES = [
+  {key:'daily_itinerary',label:'Daily Itinerary Letter'},
+  {key:'cover_letter',label:'Cover Letter'},
+  {key:'sponsorship',label:'Sponsorship Letter'},
+  {key:'invitation',label:'Invitation Letter'},
+  {key:'employment',label:'Employment Letter'},
+  {key:'other',label:'Other Documents'}
+];
+function ensureCustomerUploadShape(upload){
+  if(!upload) return upload;
+  if(upload.reviewStatus === undefined) upload.reviewStatus = null;
+  if(upload.reviewedAt === undefined) upload.reviewedAt = null;
+  if(upload.reviewNote === undefined) upload.reviewNote = null;
+  return upload;
+}
+function ensureDocumentUploadFields(doc){
+  if(!doc) return doc;
+  if(doc.customerUpload === undefined) doc.customerUpload = null;
+  if(doc.agentUpload === undefined) doc.agentUpload = null;
+  if(doc.customerWillUpload === undefined) doc.customerWillUpload = null;
+  if(doc.customerWillUploadAt === undefined) doc.customerWillUploadAt = null;
+  if(doc.customerUpload) ensureCustomerUploadShape(doc.customerUpload);
+  if(doc.customerUpload?.dataUrl && doc.customerWillUpload !== false) doc.customerWillUpload = true;
+  return doc;
+}
+function ensureAllDocumentUploadFields(rt){
+  if(!rt?.documents) return;
+  rt.documents.forEach(d => ensureDocumentUploadFields(d));
+}
+function isDocReadyForUpload(doc){ return (doc?.status || '') === 'READY'; }
+function isCustomerUploadUnderReview(doc){ return doc?.customerUpload?.reviewStatus === 'PENDING'; }
+function isAgentDeliveredVisaLetter(doc){
+  return !!(doc.agentUpload?.dataUrl && doc.status === 'SENT');
+}
+function needsCustomerDocumentAvailabilityAnswer(doc, b){
+  if(isDocNotRequired(doc)) return false;
+  if(b && !getWorkflowUploadPolicy(b).customerOptIn) return false;
+  if(doc.customerWillUpload === true || doc.customerWillUpload === false) return false;
+  if(doc.customerUpload?.dataUrl) return false;
+  if(isAgentDeliveredVisaLetter(doc)) return false;
+  return true;
+}
+function isCustomerProvidingVisaLetter(doc){
+  return doc.customerWillUpload === true;
+}
+function canCustomerUploadVisaLetter(doc, b){
+  if(isDocNotRequired(doc)) return false;
+  if(doc.customerWillUpload !== true) return false;
+  if(b && !getWorkflowUploadPolicy(b).customerLetters) return false;
+  return true;
+}
+function getCustomerVisibleVisaLetterDocs(rt){
+  return (rt?.documents || []).filter(d => !isDocNotRequired(d));
+}
+function customerVisaLetterStatusLabel(doc){
+  const st = doc?.status || 'PENDING';
+  if(st === 'IN_PROGRESS' && doc.customerUpload?.reviewStatus === 'PENDING') return 'Under review';
+  if(st === 'NEEDS_ATTENTION' && doc.customerUpload?.reviewStatus === 'REJECTED') return 'Incorrect document — please re-upload';
+  if(doc.customerWillUpload === true && !doc.customerUpload?.dataUrl && st === 'PENDING') return 'You will upload this';
+  return customerServiceStatusLabel(st);
+}
+function customerVisaLetterStatusClass(doc){
+  const st = doc?.status || 'PENDING';
+  if(st === 'IN_PROGRESS' && doc.customerUpload?.reviewStatus === 'PENDING') return 'pending';
+  if(st === 'NEEDS_ATTENTION') return 'pending';
+  return customerServiceStatusClass(st);
+}
+
+/* ── Shared store (same keys as cursor.html admin panel) ── */
+function loadAllBookingsFromStore(){
+  try {
+    const raw = localStorage.getItem(SVS_BOOKINGS_KEY);
+    if(!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch(e) { return []; }
+}
+function saveBookingToStore(updatedBooking){
+  const all = loadAllBookingsFromStore();
+  const idx = all.findIndex(b => b.code === updatedBooking.code);
+  if(idx >= 0) all[idx] = updatedBooking;
+  else all.unshift(updatedBooking);
+  try {
+    localStorage.setItem(SVS_BOOKINGS_KEY, JSON.stringify(all));
+    localStorage.setItem(SVS_BOOKINGS_TS_KEY, String(Date.now()));
+  } catch(e) {}
+}
+function getStoreTimestamp(){
+  return Number(localStorage.getItem(SVS_BOOKINGS_TS_KEY) || 0);
+}
+function bookingHasTravelDocumentation(b){
+  if(!b?.services) return false;
+  return !!(b.services.travelDocPackage || b.services.flight || b.services.hotel || b.services.insurance);
+}
+function bookingIsTravelDocOnly(b){
+  return bookingHasTravelDocumentation(b) && !b?.services?.visa;
+}
+function bookingQualifiesForVisaInterview(b){
+  return !!(b?.services?.visa || bookingHasTravelDocumentation(b));
+}
+function isExternalTravelDocBooking(b){
+  const scope = b.requestTracking?.travelDocScope;
+  return scope?.mode === 'VISA_ONLY' && scope.needed === false;
+}
+function emptyCustomerTravelUploads(){
+  return {flight:null, hotel:null, insurance:null};
+}
+function ensureCustomerTravelUploads(rt){
+  if(!rt) return null;
+  if(!rt.customerTravelUploads) rt.customerTravelUploads = emptyCustomerTravelUploads();
+  return rt.customerTravelUploads;
+}
+function getEmbassyTravelRequirements(b){
+  const s = b?.services || {};
+  if(s.visa) return {flight:true, hotel:true, insurance:true};
+  if(s.travelDocPackage){
+    const f = tdPkgFlags(s.travelDocPackage);
+    return {flight:!!f.flight, hotel:!!f.hotel, insurance:!!f.insurance};
+  }
+  const hasSvcFlags = !!(s.flight || s.hotel || s.insurance);
+  if(hasSvcFlags) return {flight:!!s.flight, hotel:!!s.hotel, insurance:!!s.insurance};
+  return {flight:false, hotel:false, insurance:false};
+}
+function getVisaTravelRequirements(b){ return getEmbassyTravelRequirements(b); }
+function getExternalTravelRequirements(b){ return getEmbassyTravelRequirements(b); }
+function getSviManagedTravelItems(b){
+  const scope = b.requestTracking?.travelDocScope;
+  if(!scope) return {flight:false, hotel:false, insurance:false};
+  if(scope.mode === 'PACKAGE' || scope.mode === 'STANDALONE') return getEffectiveTravelDocItems(b);
+  if(scope.mode === 'VISA_ONLY' && scope.needed === true) return getEffectiveTravelDocItems(b);
+  return {flight:false, hotel:false, insurance:false};
+}
+function getCustomerManagedTravelItems(b){
+  const embassy = getEmbassyTravelRequirements(b);
+  const svi = getSviManagedTravelItems(b);
+  return {
+    flight:!!(embassy.flight && !svi.flight),
+    hotel:!!(embassy.hotel && !svi.hotel),
+    insurance:!!(embassy.insurance && !svi.insurance)
+  };
+}
+function hasCustomerManagedTravel(b){
+  const c = getCustomerManagedTravelItems(b);
+  return !!(c.flight || c.hotel || c.insurance);
+}
+function isHybridTravelDocBooking(b){
+  const svi = getSviManagedTravelItems(b);
+  return !!(hasCustomerManagedTravel(b) && (svi.flight || svi.hotel || svi.insurance));
+}
+function getCustomerTravelUploadSummary(b){
+  const req = getCustomerManagedTravelItems(b);
+  const uploads = ensureCustomerTravelUploads(b.requestTracking) || {};
+  const keys = TRAVEL_DOC_ITEM_KEYS.filter(k => req[k]);
+  const received = keys.filter(k => uploads[k] && uploads[k].dataUrl).length;
+  return {required:keys.length, received, keys, missing:keys.filter(k => !uploads[k] || !uploads[k].dataUrl)};
+}
+function getExternalTravelUploadSummary(b){ return getCustomerTravelUploadSummary(b); }
+function tdPkgFlags(pkgKey){
+  const icons = TD_PKG_ICONS[pkgKey] || [];
+  return {flight:icons.includes('flight'), hotel:icons.includes('hotel'), insurance:icons.includes('insurance')};
+}
+function getEffectiveTravelDocItems(b){
+  const scope = b.requestTracking?.travelDocScope;
+  if(scope?.mode === 'VISA_ONLY'){
+    if(scope.needed === false) return {flight:false,hotel:false,insurance:false};
+    if(scope.needed === true){
+      const sel = scope.selected || [];
+      return {flight:sel.includes('flight'), hotel:sel.includes('hotel'), insurance:sel.includes('insurance')};
+    }
+  }
+  if(scope?.mode === 'PACKAGE' || b.services?.travelDocPackage){
+    const flags = tdPkgFlags(scope?.packageKey || b.services?.travelDocPackage);
+    return flags;
+  }
+  return {
+    flight:!!b.services?.flight,
+    hotel:!!(b.services?.hotel || (b.services?.travelDocPackage && tdPkgFlags(b.services.travelDocPackage).hotel)),
+    insurance:!!b.services?.insurance
+  };
+}
+function formatDateTime(iso){
+  if(!iso) return '—';
+  try {
+    return new Date(iso).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  } catch(e) { return iso; }
+}
+function formatTimelineDate(ev){
+  if(ev.at) return formatDateTime(ev.at);
+  return ev.date || '—';
+}
+function getRequestStatusLabel(b){
+  const st = b.requestTracking?.requestStatus;
+  return REQUEST_STATUS_META[st]?.label || st || 'Unknown';
+}
+
+/* ── Helpers ── */
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+function requestStatusIndex(st){ return REQUEST_MAIN_PATH.indexOf(st); }
+function formatDateShort(iso){
+  if(!iso) return '';
+  const d = new Date(iso.length === 10 ? iso + 'T12:00:00' : iso);
+  return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+}
+function daysUntilDate(dateStr){
+  if(!dateStr) return null;
+  const target = new Date(dateStr + 'T12:00:00');
+  const today = new Date(); today.setHours(0,0,0,0);
+  return Math.round((target - today) / 86400000);
+}
+function addDaysToISO(dateStr, days){
+  if(!dateStr) return null;
+  const d = new Date(dateStr + 'T12:00:00');
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+function ensureVisaInterview(b){
+  if(!b.visaInterview) b.visaInterview = {interviewDate:null,interviewStatus:'N/A',rejectionReason:null,outcomeConfirmedAt:null,outcomeConfirmedBy:null,outcomeUpdatedByName:null,outcomeUpdateRemark:null,docCancelPromptPending:false,customerRejectionNotes:null,customerRejectionDocument:null,outcomeDeadline:null,autoCancelledAt:null};
+  const vi = b.visaInterview;
+  if(vi.rejectionReason === undefined) vi.rejectionReason = null;
+  if(vi.outcomeConfirmedAt === undefined) vi.outcomeConfirmedAt = null;
+  if(vi.outcomeConfirmedBy === undefined) vi.outcomeConfirmedBy = null;
+  if(vi.outcomeUpdatedByName === undefined) vi.outcomeUpdatedByName = null;
+  if(vi.outcomeUpdateRemark === undefined) vi.outcomeUpdateRemark = null;
+  if(vi.docCancelPromptPending === undefined) vi.docCancelPromptPending = false;
+  if(!vi.outcomeUpdateRemark && vi.outcomeConfirmedAt && ['GRANTED','REJECTED'].includes(vi.interviewStatus)) vi.outcomeUpdateRemark = formatOutcomeUpdateRemark(vi, b);
+  if(vi.customerRejectionNotes === undefined) vi.customerRejectionNotes = null;
+  if(vi.customerRejectionDocument === undefined) vi.customerRejectionDocument = null;
+  if(vi.outcomeDeadline === undefined) vi.outcomeDeadline = null;
+  if(vi.autoCancelledAt === undefined) vi.autoCancelledAt = null;
+  return vi;
+}
+function getOutcomeCancelDate(b){
+  const vi = ensureVisaInterview(b);
+  const base = vi.interviewDate || b.requestTracking?.interviewExpectedDate;
+  if(!base) return null;
+  if(!vi.outcomeDeadline) vi.outcomeDeadline = addDaysToISO(base, OUTCOME_RESPONSE_DAYS);
+  return vi.outcomeDeadline;
+}
+function getOutcomeDaysUntilCancel(b){
+  const cancelDate = getOutcomeCancelDate(b);
+  return cancelDate ? daysUntilDate(cancelDate) : null;
+}
+function isOutcomeResponseWindowOpen(b){
+  const vi = ensureVisaInterview(b);
+  const rt = b.requestTracking || {};
+  if(rt.requestStatus === 'CANCELLED' || vi.autoCancelledAt) return false;
+  if(vi.interviewStatus !== 'SCHEDULED' || !vi.interviewDate) return false;
+  const sinceInterview = daysUntilDate(vi.interviewDate);
+  if(sinceInterview === null || sinceInterview > 0) return false;
+  const untilCancel = getOutcomeDaysUntilCancel(b);
+  return untilCancel !== null && untilCancel > 0;
+}
+function canCustomerUpdateOutcome(b){
+  return isOutcomeResponseWindowOpen(b);
+}
+function formatOutcomeUpdateRemark(vi, b){
+  if(!vi?.outcomeConfirmedAt || !['GRANTED','REJECTED'].includes(vi.interviewStatus)) return null;
+  const outcome = VISA_STATUS_LABEL[vi.interviewStatus] || vi.interviewStatus;
+  const role = vi.outcomeConfirmedBy === 'customer' ? 'Customer' : 'Agent';
+  const name = vi.outcomeUpdatedByName ? ' ('+vi.outcomeUpdatedByName+')' : (role === 'Customer' && b?.customer ? ' ('+b.customer+')' : '');
+  return outcome + ' — updated by ' + role + name + ' on ' + formatDateShort(vi.outcomeConfirmedAt.slice(0,10));
+}
+function recordVisaOutcomeUpdate(vi, opts, b){
+  if(!vi || !opts) return;
+  vi.outcomeConfirmedBy = opts.by || null;
+  vi.outcomeUpdatedByName = opts.name || null;
+  vi.outcomeConfirmedAt = new Date().toISOString();
+  vi.outcomeUpdateRemark = formatOutcomeUpdateRemark(vi, b);
+}
+function renderOutcomeUpdatedByRemark(vi, b){
+  if(!vi?.outcomeUpdateRemark || !['GRANTED','REJECTED'].includes(vi.interviewStatus)) return '';
+  const cls = vi.interviewStatus === 'GRANTED' ? 'success' : 'error';
+  const icon = vi.outcomeConfirmedBy === 'customer' ? '👤' : '🛡';
+  return '<div class="request-alert request-alert--'+cls+'" style="margin-top:10px;">'+icon+' <strong>Outcome recorded:</strong> '+esc(vi.outcomeUpdateRemark)+'</div>';
+}
+function cancelDeliverablesForAutoClose(b){
+  const rt = b.requestTracking;
+  if(!rt) return;
+  const cancelSt = (obj) => { if(obj && obj.status && obj.status !== 'NOT_REQUIRED') obj.status = 'CANCELLED'; };
+  cancelSt(rt.reservations?.flight);
+  cancelSt(rt.reservations?.hotel);
+  cancelSt(rt.reservations?.insurance);
+  cancelSt(rt.visaServices?.appointment);
+  cancelSt(rt.visaServices?.application);
+  (rt.documents||[]).forEach(d => { if(d.status !== 'NOT_REQUIRED') d.status = 'CANCELLED'; });
+}
+function checkAndApplyOutcomeAutoCancel(booking){
+  const vi = ensureVisaInterview(booking);
+  const rt = booking.requestTracking || {};
+  if(rt.requestStatus === 'CANCELLED' || vi.autoCancelledAt) return false;
+  if(vi.interviewStatus !== 'SCHEDULED' || !vi.interviewDate) return false;
+  const cancelDate = getOutcomeCancelDate(booking);
+  const daysUntilCancel = cancelDate ? daysUntilDate(cancelDate) : null;
+  if(!cancelDate || daysUntilCancel === null || daysUntilCancel > 0) return false;
+  vi.autoCancelledAt = new Date().toISOString();
+  rt.requestStatus = 'CANCELLED';
+  cancelDeliverablesForAutoClose(booking);
+  booking.timeline = booking.timeline || [];
+  booking.timeline.unshift({
+    at: new Date().toISOString(),
+    title: 'Documents auto-cancelled',
+    detail: 'Interview '+formatDateShort(vi.interviewDate)+' — no Granted/Rejected update within '+OUTCOME_RESPONSE_DAYS+' days. Cancelled on '+formatDateShort(cancelDate)+'. All documents and reservations marked cancelled.',
+    actor: 'System'
+  });
+  saveBookingToStore(booking);
+  return true;
+}
+function syncBookingAfterCustomerOutcome(booking, outcome){
+  const vi = ensureVisaInterview(booking);
+  const rt = booking.requestTracking || {};
+  booking.requestTracking = rt;
+  rt.visaServices = rt.visaServices || {appointment:{status:'PENDING',datetime:null},application:{status:'PENDING'}};
+  vi.interviewStatus = outcome;
+  recordVisaOutcomeUpdate(vi, { by: 'customer', name: booking.customer || 'Customer' }, booking);
+  if(outcome === 'GRANTED'){
+    if(rt.visaServices?.application?.status !== 'NOT_REQUIRED') rt.visaServices.application.status = 'READY';
+    if(requestStatusIndex(rt.requestStatus) < requestStatusIndex('INTERVIEW_DONE')) rt.requestStatus = 'INTERVIEW_DONE';
+    else if(rt.requestStatus === 'INTERVIEW_DONE') rt.requestStatus = 'POST_INTERVIEW';
+    const cr = ensureCustomerReview(rt);
+    if(!cr.reviewRequestedAt) cr.reviewRequestedAt = new Date().toISOString();
+    if(!cr.congratulatedAt) cr.congratulatedAt = new Date().toISOString();
+  }
+  if(outcome === 'REJECTED'){
+    if(rt.visaServices?.application?.status !== 'NOT_REQUIRED') rt.visaServices.application.status = 'NEEDS_ATTENTION';
+    rt.requestStatus = 'VISA_REJECTED';
+  }
+}
+function getReviewableServices(b){
+  const list = [];
+  if(b.services?.visa) list.push({key:'visa',label:'Visa Services'});
+  const items = getEffectiveTravelDocItems(b);
+  const rt = b.requestTracking || {};
+  if(items.flight && rt.reservations?.flight?.status !== 'NOT_REQUIRED') list.push({key:'flight',label:'Flight Itinerary'});
+  if(items.hotel && rt.reservations?.hotel?.status !== 'NOT_REQUIRED') list.push({key:'hotel',label:'Hotel Reservation'});
+  if(items.insurance && rt.reservations?.insurance?.status !== 'NOT_REQUIRED') list.push({key:'insurance',label:'Travel Medical Insurance'});
+  (rt.documents||[]).forEach(d => {
+    if(!isDocNotRequired(d) && ['SENT','READY','IN_PROGRESS','PENDING'].includes(d.status))
+      list.push({key:'doc_'+d.key,label:d.label});
+  });
+  return list;
+}
+function ensureCustomerReview(rt){
+  if(!rt) return null;
+  if(!rt.customerReview) rt.customerReview = {congratulatedAt:null,reviewRequestedAt:null,reviewRequestedBy:null,submitted:false,submittedAt:null,overallRating:null,serviceRatings:{},reviewText:null};
+  if(!rt.customerReview.serviceRatings) rt.customerReview.serviceRatings = {};
+  return rt.customerReview;
+}
+function enableCustomerReviewForGranted(b){
+  const vi = b?.visaInterview;
+  if(!vi || vi.interviewStatus !== 'GRANTED') return false;
+  const rt = b.requestTracking || {};
+  b.requestTracking = rt;
+  const cr = ensureCustomerReview(rt);
+  if(cr.submitted) return false;
+  let changed = false;
+  if(!cr.reviewRequestedAt){
+    cr.reviewRequestedAt = new Date().toISOString();
+    cr.reviewRequestedBy = cr.reviewRequestedBy || 'System';
+    changed = true;
+  }
+  if(!cr.congratulatedAt){
+    cr.congratulatedAt = new Date().toISOString();
+    changed = true;
+  }
+  return changed;
+}
+function renderStarRatingInput(name, current, max){
+  max = max || 5;
+  let html = '<div class="star-rating" data-rating-group="'+esc(name)+'" data-value="'+(current||0)+'">';
+  for(let i=1;i<=max;i++){
+    html += '<button type="button" class="star-btn'+(current>=i?' on':'')+'" data-star="'+i+'" onclick="setStarRating(\''+name+'\','+i+')">★</button>';
+  }
+  return html + '</div>';
+}
+function setStarRating(group, val){
+  document.querySelectorAll('[data-rating-group="'+group+'"] .star-btn').forEach((btn, i) => {
+    btn.classList.toggle('on', i < val);
+  });
+  const wrap = document.querySelector('[data-rating-group="'+group+'"]');
+  if(wrap) wrap.setAttribute('data-value', String(val));
+}
+function getStarRatingValue(group){
+  const wrap = document.querySelector('[data-rating-group="'+group+'"]');
+  return wrap ? Number(wrap.getAttribute('data-value')||0) : 0;
+}
+function renderCustomerCongratulations(b){
+  const vi = b.visaInterview || {};
+  if(vi.interviewStatus !== 'GRANTED') return '';
+  return '<div class="congrats-banner">'
+    + '<h2>🎉 Congratulations — Your Visa Was Granted!</h2>'
+    + '<p>We are thrilled for you! Thank you for trusting SchengenVisaItinerary with your visa journey. Our team is completing the final steps on your request.</p>'
+    + '</div>';
+}
+function selectCustomerOutcome(val){
+  selectedCustomerOutcome = val;
+  document.querySelectorAll('.outcome-option').forEach(el => {
+    el.classList.remove('selected', 'granted', 'rejected');
+    if(el.getAttribute('data-outcome') === val){
+      el.classList.add('selected', val === 'GRANTED' ? 'granted' : 'rejected');
+    }
+  });
+  const card = document.getElementById('customer-outcome-card');
+  if(card){
+    card.classList.toggle('granted-theme', val === 'GRANTED');
+    card.classList.toggle('rejected-theme', val === 'REJECTED');
+  }
+  const rejPanel = document.getElementById('outcome-rejection-panel');
+  const grantPanel = document.getElementById('outcome-granted-panel');
+  if(rejPanel) rejPanel.style.display = val === 'REJECTED' ? 'block' : 'none';
+  if(grantPanel) grantPanel.style.display = val === 'GRANTED' ? 'block' : 'none';
+}
+function buildGrantedReviewPanelHtml(b){
+  const services = getReviewableServices(b);
+  let svcRows = '';
+  services.forEach(s => {
+    svcRows += '<div class="review-service-row"><span>'+esc(s.label)+'</span>'+renderStarRatingInput('outcome_svc_'+s.key, 0)+'</div>';
+  });
+  return '<div id="outcome-granted-panel" class="outcome-granted-panel" style="display:none;">'
+    + '<div class="outcome-panel-title">🎉 Congratulations! Please share your feedback</div>'
+    + '<p style="font-size:12px;color:#047857;line-height:1.5;margin-bottom:14px;">We are thrilled your visa was granted! Rate our services so we can keep improving.</p>'
+    + '<div style="margin-bottom:14px;"><div style="font-size:12px;font-weight:700;color:var(--txt-2);margin-bottom:8px;">Overall rating *</div>'
+    + renderStarRatingInput('outcome_overall', 0) + '</div>'
+    + (services.length ? '<div style="margin-bottom:14px;"><div style="font-size:12px;font-weight:700;color:var(--txt-2);margin-bottom:4px;">Rate each service</div>'+svcRows+'</div>' : '')
+    + '<div style="margin-bottom:14px;"><label class="form-label">Your review (optional)</label>'
+    + '<textarea id="outcome-review-text" class="form-input" style="min-height:72px;resize:vertical;padding:8px;font-size:12px;" placeholder="Tell us about your experience…"></textarea></div>'
+    + '<button type="button" class="btn btn-primary" onclick="submitCustomerInterviewOutcome()">Submit outcome &amp; feedback</button>'
+    + '</div>';
+}
+function handleRejectionDocUpload(input){
+  const file = input && input.files && input.files[0];
+  if(!file) return;
+  if(file.size > 800000){ alert('File is too large. Please upload a file under 800 KB.'); input.value = ''; return; }
+  const reader = new FileReader();
+  reader.onload = function(e){
+    pendingRejectionDoc = {name:file.name, type:file.type, size:file.size, dataUrl:e.target.result, uploadedAt:new Date().toISOString()};
+    const zone = document.getElementById('rejection-upload-zone');
+    if(zone){
+      zone.classList.add('has-file');
+      zone.innerHTML = '✓ <strong>'+esc(file.name)+'</strong> ready to upload';
+    }
+  };
+  reader.readAsDataURL(file);
+}
+function renderCustomerInterviewOutcomeSection(b){
+  if(!canCustomerUpdateOutcome(b)) return '';
+  const vi = ensureVisaInterview(b);
+  const cancelDate = getOutcomeCancelDate(b);
+  const daysLeft = getOutcomeDaysUntilCancel(b);
+  let deadlineHtml = '';
+  if(cancelDate && daysLeft !== null && daysLeft > 0){
+    deadlineHtml = '<div class="outcome-deadline">'
+      + '<strong>15-day response window</strong> — interview <strong>'+esc(formatDateShort(vi.interviewDate))+'</strong>'
+      + ' → update by <strong>'+esc(formatDateShort(cancelDate))+'</strong>'
+      + ' ('+daysLeft+' day'+(daysLeft===1?'':'s')+' left). If no Granted/Rejected update by then, all documents will be <strong>auto-cancelled on '+esc(formatDateShort(cancelDate))+'</strong>.'
+      + '</div>';
+  }
+  const presetOpts = REJECTION_REASON_PRESETS.map(r => '<option value="'+esc(r)+'">'+esc(r)+'</option>').join('');
+  return '<div class="outcome-card" id="customer-outcome-card">'
+    + '<div class="card-title" style="margin-bottom:4px;">Update your visa outcome</div>'
+    + '<p style="font-size:13px;color:var(--txt-2);line-height:1.55;">Your interview was on <strong>'+esc(formatDateShort(vi.interviewDate))+'</strong>. Please let us know the embassy decision so we can complete the next steps.</p>'
+    + deadlineHtml
+    + '<div class="outcome-option-row">'
+    + '<button type="button" class="outcome-option" data-outcome="GRANTED" onclick="selectCustomerOutcome(\'GRANTED\')"><div class="outcome-option-icon">🎉</div><div class="outcome-option-label">Visa granted</div></button>'
+    + '<button type="button" class="outcome-option" data-outcome="REJECTED" onclick="selectCustomerOutcome(\'REJECTED\')"><div class="outcome-option-icon">✕</div><div class="outcome-option-label">Visa rejected</div></button>'
+    + '</div>'
+    + buildGrantedReviewPanelHtml(b)
+    + '<div id="outcome-rejection-panel" class="outcome-rejection-panel" style="display:none;">'
+    + '<div class="outcome-panel-title">Rejection details</div>'
+    + '<label class="form-label">Reason category</label>'
+    + '<select id="customer-rejection-preset" class="form-input" style="margin-bottom:10px;padding:8px;font-size:12px;">'
+    + '<option value="">Select reason…</option>'+presetOpts+'</select>'
+    + '<label class="form-label">Notes from embassy / refusal letter</label>'
+    + '<textarea id="customer-rejection-notes" class="form-input" style="min-height:72px;resize:vertical;padding:8px;font-size:12px;" placeholder="Describe why the visa was not granted…"></textarea>'
+    + '<label class="form-label" style="margin-top:10px;">Upload rejection letter or embassy notice (optional)</label>'
+    + '<label class="file-upload-zone" id="rejection-upload-zone" for="rejection-doc-input">📎 Click to upload PDF or image (max 800 KB)</label>'
+    + '<input type="file" id="rejection-doc-input" accept=".pdf,.jpg,.jpeg,.png,.webp" style="display:none;" onchange="handleRejectionDocUpload(this)"/>'
+    + '<button type="button" class="btn btn-primary" style="margin-top:14px;" onclick="submitCustomerInterviewOutcome()">Submit rejection</button>'
+    + '</div>'
+    + '</div>';
+}
+function collectOutcomeReviewData(booking){
+  const overall = getStarRatingValue('outcome_overall');
+  if(!overall) return null;
+  const rt = booking.requestTracking || {};
+  const cr = ensureCustomerReview(rt);
+  const services = getReviewableServices(booking);
+  cr.overallRating = overall;
+  cr.serviceRatings = cr.serviceRatings || {};
+  services.forEach(s => {
+    const v = getStarRatingValue('outcome_svc_'+s.key);
+    if(v) cr.serviceRatings[s.key] = v;
+  });
+  const ta = document.getElementById('outcome-review-text');
+  cr.reviewText = ta ? ta.value.trim() : '';
+  cr.submitted = true;
+  cr.submittedAt = new Date().toISOString();
+  cr.reviewRequestedAt = cr.reviewRequestedAt || new Date().toISOString();
+  return { overall, reviewText: cr.reviewText };
+}
+function submitCustomerInterviewOutcome(){
+  if(!currentCode) return;
+  const booking = findBookingByCode(currentCode);
+  if(!booking || !canCustomerUpdateOutcome(booking)) return;
+  if(!selectedCustomerOutcome){ alert('Please select whether your visa was granted or rejected.'); return; }
+  const vi = ensureVisaInterview(booking);
+  let reviewDetail = '';
+  if(selectedCustomerOutcome === 'GRANTED'){
+    const reviewData = collectOutcomeReviewData(booking);
+    if(!reviewData){
+      alert('Please select an overall star rating before submitting.');
+      const panel = document.getElementById('outcome-granted-panel');
+      if(panel) panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+      return;
+    }
+    reviewDetail = reviewData.overall + '/5 overall' + (reviewData.reviewText ? ' — '+reviewData.reviewText.slice(0,80) : '');
+  }
+  if(selectedCustomerOutcome === 'REJECTED'){
+    const preset = document.getElementById('customer-rejection-preset');
+    const notesEl = document.getElementById('customer-rejection-notes');
+    const presetVal = preset ? preset.value.trim() : '';
+    const notesVal = notesEl ? notesEl.value.trim() : '';
+    const combined = [presetVal, notesVal].filter(Boolean).join(presetVal && notesVal ? ' — ' : '');
+    if(!combined){ alert('Please provide rejection reason notes so our team can assist you.'); return; }
+    vi.customerRejectionNotes = combined;
+    vi.rejectionReason = combined;
+    if(pendingRejectionDoc) vi.customerRejectionDocument = pendingRejectionDoc;
+  }
+  syncBookingAfterCustomerOutcome(booking, selectedCustomerOutcome);
+  booking.timeline = booking.timeline || [];
+  booking.timeline.unshift({
+    at: new Date().toISOString(),
+    title: 'Visa outcome reported by customer',
+    detail: (vi.outcomeUpdateRemark || (selectedCustomerOutcome === 'GRANTED' ? 'Granted' : 'Rejected')) + (vi.customerRejectionNotes ? ' — '+vi.customerRejectionNotes.slice(0,100) : '') + (reviewDetail ? ' · Review: '+reviewDetail : ''),
+    actor: booking.customer || 'Customer'
+  });
+  if(reviewDetail){
+    booking.timeline.unshift({
+      at: new Date().toISOString(),
+      title: 'Customer review submitted',
+      detail: reviewDetail,
+      actor: 'Customer'
+    });
+  }
+  notifyAgentOfCustomerOutcome(booking, selectedCustomerOutcome);
+  vi.docCancelPromptPending = true;
+  pendingRejectionDoc = null;
+  selectedCustomerOutcome = null;
+  saveBookingToStore(booking);
+  refreshCurrentStatus();
+}
+function notifyAgentOfCustomerOutcome(booking, outcome){
+  try {
+    const alerts = JSON.parse(localStorage.getItem('svs_agent_alerts') || '[]');
+    const title = outcome === 'GRANTED' ? 'Customer reported visa granted' : 'Customer reported visa rejected';
+    alerts.unshift({
+      id: 'cust-outcome-'+booking.code+'-'+Date.now(),
+      type: 'customer_outcome',
+      bookingCode: booking.code,
+      assignee: booking.employee && booking.employee !== '—' ? booking.employee : 'Unassigned',
+      title: title+' — '+booking.customer,
+      body: booking.customer+' ('+booking.code+') updated visa outcome on the status page.',
+      at: new Date().toISOString(),
+      read: false
+    });
+    if(alerts.length > 80) alerts.length = 80;
+    localStorage.setItem('svs_agent_alerts', JSON.stringify(alerts));
+  } catch(e) {}
+}
+function renderCustomerReviewSection(b){
+  const vi = ensureVisaInterview(b);
+  if(vi.interviewStatus !== 'GRANTED') return '';
+  enableCustomerReviewForGranted(b);
+  const rt = b.requestTracking || {};
+  const cr = ensureCustomerReview(rt);
+  if(cr.submitted){
+    return '<div class="review-thanks"><div class="review-thanks-icon">✓</div>'
+      + '<div style="font-size:16px;font-weight:800;color:#065F46;margin-bottom:6px;">Thank you for your review!</div>'
+      + '<div style="font-size:13px;color:#047857;">You rated us '+esc(String(cr.overallRating))+'/5 overall.</div>'
+      + (cr.reviewText ? '<div style="font-size:12px;color:var(--txt-3);margin-top:8px;font-style:italic;">“'+esc(cr.reviewText)+'”</div>' : '')
+      + '</div>';
+  }
+  
+  const services = getReviewableServices(b);
+  let svcRows = '';
+  services.forEach(s => {
+    const cur = cr.serviceRatings?.[s.key] || 0;
+    svcRows += '<div class="review-service-row"><span>'+esc(s.label)+'</span>'+renderStarRatingInput('svc_'+s.key, cur)+'</div>';
+  });
+  return '<div class="review-card" id="customer-review-card">'
+    + '<div class="card-title" style="margin-bottom:8px;">Rate your experience</div>'
+    + '<p style="font-size:13px;color:var(--txt-2);line-height:1.55;margin-bottom:16px;">Congratulations on your visa approval! Please share your rating and review — your feedback helps us improve our service.</p>'
+    + '<div style="margin-bottom:14px;"><div style="font-size:12px;font-weight:700;color:var(--txt-2);margin-bottom:8px;">Overall rating</div>'
+    + renderStarRatingInput('overall', cr.overallRating||0) + '</div>'
+    + (services.length ? '<div style="margin-bottom:14px;"><div style="font-size:12px;font-weight:700;color:var(--txt-2);margin-bottom:4px;">Rate each service</div>'+svcRows+'</div>' : '')
+    + '<div style="margin-bottom:14px;"><label class="form-label">Your review (optional)</label>'
+    + '<textarea id="customer-review-text" class="form-input" style="min-height:72px;resize:vertical;" placeholder="Tell us about your experience…"></textarea></div>'
+    + '<button type="button" class="btn btn-primary" onclick="submitCustomerReview()">Submit review</button>'
+    + '</div>';
+}
+function submitCustomerReview(){
+  if(!currentCode) return;
+  const booking = findBookingByCode(currentCode);
+  if(!booking) return;
+  const overall = getStarRatingValue('overall');
+  if(!overall){ alert('Please select an overall star rating.'); return; }
+  const rt = booking.requestTracking || {};
+  const cr = ensureCustomerReview(rt);
+  const services = getReviewableServices(booking);
+  cr.overallRating = overall;
+  cr.serviceRatings = cr.serviceRatings || {};
+  services.forEach(s => {
+    const v = getStarRatingValue('svc_'+s.key);
+    if(v) cr.serviceRatings[s.key] = v;
+  });
+  const ta = document.getElementById('customer-review-text');
+  cr.reviewText = ta ? ta.value.trim() : '';
+  cr.submitted = true;
+  cr.submittedAt = new Date().toISOString();
+  booking.timeline = booking.timeline || [];
+  booking.timeline.unshift({
+    at: new Date().toISOString(),
+    title: 'Customer review submitted',
+    detail: overall + '/5 overall' + (cr.reviewText ? ' — '+cr.reviewText.slice(0,120) : ''),
+    actor: 'Customer'
+  });
+  saveBookingToStore(booking);
+  refreshCurrentStatus();
+}
+function getCustomerStepperState(b){
+  const rt = b.requestTracking || {};
+  const needInfo = rt.requestStatus === 'NEED_INFO';
+  const effIdx = getEffectiveCustomerStepIndex(b);
+  const sum = getIndividualDocsSummary(b);
+  return CUSTOMER_STEP_LABELS.map((lbl, i) => {
+    let state = 'upcoming';
+    if(needInfo && i === 1) state = 'current';
+    else if(i < effIdx) state = 'done';
+    else if(i === effIdx) state = 'current';
+    else if(i === 4 && sum.anySent && !sum.allSent && effIdx <= 4) state = 'current';
+    if(i === 4 && sum.anySent && !sum.allSent && state === 'current') lbl = 'Docs Sent ('+sum.sent+'/'+sum.total+')';
+    return {lbl, state};
+  });
+}
+function getStatusMessageClass(st){
+  if(['CANCELLED','VISA_REJECTED'].includes(st)) return 'error';
+  if(['NEED_INFO','AWAITING_INTERVIEW','POST_INTERVIEW'].includes(st)) return 'warn';
+  if(['REQUEST_REFUND','REFUNDED'].includes(st)) return 'info';
+  return '';
+}
+function getCustomerAlerts(b){
+  const alerts = [];
+  const rt = b.requestTracking || {};
+  const vi = b.visaInterview || {};
+  const items = getEffectiveTravelDocItems(b);
+
+  if(hasCustomerManagedTravel(b)){
+    const sum = getCustomerTravelUploadSummary(b);
+    if(sum.required && sum.received < sum.required){
+      const hybrid = isHybridTravelDocBooking(b);
+      alerts.push({
+        severity:'action',
+        title: hybrid ? 'Upload travel docs you arranged yourself' : 'Upload your travel documentation',
+        detail:'Please upload your '+sum.missing.map(k => TRAVEL_DOC_META[k].title.toLowerCase()).join(', ')
+          +' in the Travel documentation for visa tab ('+sum.received+' / '+sum.required+' done)'
+          +(hybrid ? '. Other items are provided by SchengenVisaItinerary.' : '.')
+      });
+    }
+  } else if(!rt.interviewDateConfirmed && requestStatusIndex(rt.requestStatus) >= requestStatusIndex('DOCUMENTS_SENT')){
+    alerts.push({
+      severity:'action',
+      title:'Action needed — confirm your interview date',
+      detail:'Please let us know your embassy interview date so we can keep your reservations active.'
+    });
+  }
+  if(vi.interviewDate && vi.interviewStatus === 'SCHEDULED'){
+    const idays = daysUntilDate(vi.interviewDate);
+    if(idays === 2){
+      alerts.push({
+        severity:'warning',
+        title:'Interview in 2 days — prepare your documents',
+        detail:'Your interview is on '+formatDateShort(vi.interviewDate)+'. Please ensure all visa documents are ready and organised before your appointment.'
+      });
+    }
+    if(idays === 1){
+      alerts.push({
+        severity:'warning',
+        title:'Interview tomorrow — final document check',
+        detail:'Your interview is tomorrow ('+formatDateShort(vi.interviewDate)+'). Double-check you have all required documents for the embassy.'
+      });
+    }
+    if(idays !== null && idays <= 0 && vi.interviewStatus === 'SCHEDULED' && isOutcomeResponseWindowOpen(b)){
+      const cancelDate = getOutcomeCancelDate(b);
+      const daysLeft = getOutcomeDaysUntilCancel(b);
+      alerts.push({
+        severity:'action',
+        title:'Please update your visa outcome',
+        detail:'Interview was '+formatDateShort(vi.interviewDate)+'. Confirm Granted or Rejected below'
+          +(cancelDate && daysLeft !== null && daysLeft > 0 ? ' — auto-cancel on '+formatDateShort(cancelDate)+' if no update ('+daysLeft+' day'+(daysLeft===1?'':'s')+' left)' : '.')
+      });
+    }
+  }
+  if(vi.autoCancelledAt){
+    const cancelDate = getOutcomeCancelDate(b) || vi.autoCancelledAt.slice(0,10);
+    alerts.push({
+      severity:'error',
+      title:'Documents cancelled — no outcome received',
+      detail:'Interview was '+formatDateShort(vi.interviewDate||'')+'. After '+OUTCOME_RESPONSE_DAYS+' days with no Granted/Rejected update, all documents were auto-cancelled on '+formatDateShort(cancelDate)+'.'
+    });
+  }
+  if(vi.outcomeUpdateRemark && ['GRANTED','REJECTED'].includes(vi.interviewStatus)){
+    alerts.push({
+      severity: vi.interviewStatus === 'GRANTED' ? 'success' : 'info',
+      title:'Visa outcome recorded',
+      detail: vi.outcomeUpdateRemark
+    });
+  }
+  if(vi.interviewStatus === 'GRANTED'){
+    alerts.push({
+      severity:'success',
+      title:'Visa granted — congratulations!',
+      detail:'Your visa application was approved. We are so happy for you!'
+    });
+    const cr = ensureCustomerReview(rt);
+    if(!cr.submitted){
+      alerts.push({
+        severity:'action',
+        title:'We would love your feedback',
+        detail:'Your visa was granted — please scroll down to rate our services and submit your review.'
+      });
+    }
+  }
+  if(vi.interviewStatus === 'REJECTED'){
+    let rejDetail = vi.rejectionReason || vi.customerRejectionNotes
+      ? ('Reason: '+(vi.rejectionReason||vi.customerRejectionNotes)+' — our team will guide you on next steps.')
+      : 'Your visa application was not approved. Our team will contact you with details and next steps.';
+    if(vi.customerRejectionDocument) rejDetail += ' Your rejection document has been received.';
+    alerts.push({severity:'error', title:'Visa not granted', detail:rejDetail});
+  }
+  if(rt.requestStatus === 'REQUEST_REFUND' || rt.refund?.status === 'REQUESTED'){
+    alerts.push({
+      severity:'info',
+      title:'Refund initiated',
+      detail: rt.refund?.reason
+        ? ('Reason: '+rt.refund.reason)
+        : 'A refund has been initiated for your visa service request. Our team will process it shortly.'
+    });
+  }
+  if(rt.requestStatus === 'REFUNDED' || rt.refund?.status === 'REFUNDED'){
+    alerts.push({
+      severity:'info',
+      title:'Refund processed',
+      detail: rt.refund?.reason ? ('Reason: '+rt.refund.reason) : 'Your refund has been completed.'
+    });
+  }
+  if(rt.requestStatus === 'NEED_INFO'){
+    alerts.push({severity:'action',title:'Information required',detail:'We need additional details from you. Please check your email or reply to our message.'});
+  }
+  const docSum = getIndividualDocsSummary(b);
+  if(docSum.anySent && !docSum.allSent){
+    alerts.push({
+      severity:'info',
+      title:'Documents being delivered',
+      detail: docSum.sent + ' of ' + docSum.total + ' items sent so far. Remaining documents will appear here as they are delivered.'
+    });
+  }
+  if(rt.travelDocScope?.needed === false && ['INTERVIEW_DONE','POST_INTERVIEW','COMPLETED','VISA_REJECTED'].includes(rt.requestStatus)){
+    alerts.push({
+      severity:'info',
+      title:'External travel documentation',
+      detail:'Your flight, hotel, and insurance were not purchased from SchengenVisaItinerary. No cancellations are required from our side after visa completion or rejection.'
+    });
+  }
+  if(items.hotel && rt.postInterview && !rt.postInterview.hotelCancelled && ['POST_INTERVIEW','INTERVIEW_DONE','VISA_REJECTED'].includes(rt.requestStatus)){
+    alerts.push({
+      severity:'warning',
+      title:'Hotel reservation update in progress',
+      detail:'We are processing your hotel cancellation. This is handled as a priority after your interview.'
+    });
+  }
+  if(vi.interviewStatus === 'GRANTED' && rt.requestStatus === 'POST_INTERVIEW'){
+    alerts.push({
+      severity:'info',
+      title:'Visa granted — final steps underway',
+      detail:'Congratulations on your visa approval! We are completing post-interview reservation updates.'
+    });
+  }
+  return alerts;
+}
+function tdVal(v, fallback){
+  if(v == null || v === '') return fallback || '—';
+  return String(v);
+}
+function tdDate(v){
+  if(!v) return '—';
+  return formatDateShort(v.slice ? v.slice(0,10) : v);
+}
+function renderTdInfoItem(label, value, opts){
+  const cls = opts?.warn ? ' warn' : (value == null || value === '' || value === '—' ? ' muted' : '');
+  return '<div class="td-info-item'+(opts?.full?' full':'')+'"><div class="td-info-label">'+esc(label)+'</div>'
+    + '<div class="td-info-value'+cls+'">'+esc(tdVal(value))+'</div></div>';
+}
+function renderCustomerTravelRequestBanner(b){
+  const rt = b.requestTracking || {};
+  const scope = rt.travelDocScope || {};
+  const items = getEffectiveTravelDocItems(b);
+  const requested = TRAVEL_DOC_ITEM_KEYS.filter(k => items[k]);
+  if(scope.needed === false) return '';
+  if(scope.mode === 'PACKAGE' || scope.mode === 'STANDALONE'){
+    const pkg = scope.mode === 'PACKAGE' ? (TRAVEL_DOC_PACKAGES[scope.packageKey || b.services?.travelDocPackage] || {}) : null;
+    const chips = requested.map(k => {
+      const m = TRAVEL_DOC_META[k];
+      return '<span class="td-request-chip '+k+'">'+m.icon+' '+esc(TRAVEL_DOC_ITEM_LABELS[k])+'</span>';
+    }).join('');
+    const title = scope.mode === 'PACKAGE' ? 'Your travel package' : 'Your travel documentation';
+    const subtitle = scope.mode === 'PACKAGE' ? (pkg.label||scope.packageKey||'Travel package') : 'Standalone travel documentation order';
+    return '<div class="td-request-banner"><div class="td-request-title">'+title+'</div>'
+      + '<div style="font-size:13px;font-weight:700;color:var(--txt-1);margin-bottom:8px;">'+esc(subtitle)+'</div>'
+      + '<div class="td-request-chips">'+chips+'</div></div>';
+  }
+  if(!requested.length) return '';
+  return '<div class="td-request-banner"><div class="td-request-title">What you requested</div>'
+    + '<div class="td-request-chips">'+requested.map(k => {
+      const m = TRAVEL_DOC_META[k];
+      return '<span class="td-request-chip '+k+'">'+m.icon+' '+esc(TRAVEL_DOC_ITEM_LABELS[k])+'</span>';
+    }).join('')+'</div></div>';
+}
+function ensureReservationUploadFields(rec){
+  if(!rec) return rec;
+  if(rec.agentUpload === undefined) rec.agentUpload = null;
+  return rec;
+}
+function renderCustomerTravelDocCard(b, key){
+  const rt = b.requestTracking || {};
+  const rec = rt.reservations?.[key];
+  const meta = TRAVEL_DOC_META[key];
+  if(!rec || rec.status === 'NOT_REQUIRED' || !getEffectiveTravelDocItems(b)[key]) return '';
+  ensureReservationUploadFields(rec);
+  const stLbl = customerServiceStatusLabel(rec.status);
+  const stCls = customerServiceStatusClass(rec.status);
+  const hasAgentFile = !!(rec.agentUpload?.dataUrl && rec.status === 'SENT');
+  let bookingGroup = '', detailGroup = '';
+  if(key === 'flight'){
+    const expSoon = rec.expiryDate && daysUntilDate(rec.expiryDate) !== null && daysUntilDate(rec.expiryDate) <= 7;
+    bookingGroup = renderTdInfoItem('Booking / reference ID', rec.bookingId)
+      + renderTdInfoItem('PNR / record locator', rec.pnr)
+      + renderTdInfoItem('Date of booking', tdDate(rec.bookingDate))
+      + renderTdInfoItem('Booked via (portal)', rec.bookedVia);
+    detailGroup = renderTdInfoItem('Airline', rec.airline)
+      + renderTdInfoItem('Route', rec.route)
+      + renderTdInfoItem('Passenger name(s)', rec.passengerNames)
+      + renderTdInfoItem('Itinerary expiry', tdDate(rec.expiryDate), {warn: expSoon});
+  }
+  if(key === 'hotel'){
+    const cancelSoon = rec.cancelByDate && daysUntilDate(rec.cancelByDate) !== null && daysUntilDate(rec.cancelByDate) <= 7;
+    bookingGroup = renderTdInfoItem('Booking / confirmation ID', rec.bookingId)
+      + renderTdInfoItem('Date of booking', tdDate(rec.bookingDate))
+      + renderTdInfoItem('Booked via (portal)', rec.bookedVia);
+    detailGroup = renderTdInfoItem('Hotel name', rec.hotelName)
+      + renderTdInfoItem('City / destination', rec.city)
+      + renderTdInfoItem('Guest name', rec.guestName)
+      + renderTdInfoItem('Room type', rec.roomType)
+      + renderTdInfoItem('Check-in', tdDate(rec.checkIn))
+      + renderTdInfoItem('Check-out', tdDate(rec.checkOut))
+      + renderTdInfoItem('Number of nights', rec.nights != null ? String(rec.nights) : null)
+      + renderTdInfoItem('Free cancellation deadline', tdDate(rec.cancelByDate), {warn: cancelSoon});
+  }
+  if(key === 'insurance'){
+    const covDays = rec.coverageStart && rec.coverageEnd
+      ? (-daysUntilDate(rec.coverageStart) + daysUntilDate(rec.coverageEnd)) : null;
+    bookingGroup = renderTdInfoItem('Booking reference', rec.bookingId)
+      + renderTdInfoItem('Policy number', rec.policyNumber)
+      + renderTdInfoItem('Date of purchase', tdDate(rec.bookingDate))
+      + renderTdInfoItem('Booked via (portal)', rec.bookedVia);
+    detailGroup = renderTdInfoItem('Insured person', rec.insuredName)
+      + renderTdInfoItem('Destination', rec.destination)
+      + renderTdInfoItem('Coverage start', tdDate(rec.coverageStart))
+      + renderTdInfoItem('Coverage end', tdDate(rec.coverageEnd))
+      + renderTdInfoItem('Coverage duration', covDays && covDays > 0 ? '~'+covDays+' days' : null)
+      + renderTdInfoItem('Coverage amount', rec.coverageAmount);
+  }
+  const detailTitle = key === 'insurance' ? 'Coverage & policy' : (key === 'hotel' ? 'Stay details' : 'Flight details');
+  const agentFileBlock = hasAgentFile
+    ? '<div class="agent-delivered-file" style="margin-bottom:12px;">✓ <span>From SchengenVisaItinerary</span>'
+      + '<a href="'+rec.agentUpload.dataUrl+'" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="text-decoration:none;">Download '+esc(rec.agentUpload.name)+'</a></div>'
+    : (rec.status === 'PENDING' || rec.status === 'IN_PROGRESS'
+      ? '<div style="font-size:12px;color:var(--txt-3);margin-bottom:12px;padding:8px 10px;background:var(--surface-2);border-radius:6px;">Our team is preparing this travel document for you.</div>'
+      : '');
+  return '<div class="td-detail-card '+key+'">'
+    + '<div class="td-detail-header"><div class="td-detail-header-left">'
+    + '<div class="td-detail-icon '+key+'">'+meta.icon+'</div>'
+    + '<div><div class="td-detail-name">'+esc(meta.title)+'</div>'
+    + '<div class="td-detail-sub">'+esc(TRAVEL_DOC_ITEM_LABELS[key])+'</div></div></div>'
+    + '<div class="service-status '+stCls+'" style="flex-shrink:0;">'+esc(stLbl)+'</div></div>'
+    + '<div class="td-detail-body">'
+    + agentFileBlock
+    + '<div class="td-field-group"><div class="td-field-group-title">Booking reference & source</div><div class="td-info-grid">'+bookingGroup+'</div></div>'
+    + '<div class="td-field-group"><div class="td-field-group-title">'+detailTitle+'</div><div class="td-info-grid">'+detailGroup+'</div></div>'
+    + '</div></div>';
+}
+function renderCustomerTravelDocumentationSection(b){
+  const rt = b.requestTracking || {};
+  const items = getEffectiveTravelDocItems(b);
+  const hasTravel = !!(items.flight || items.hotel || items.insurance);
+  if(rt.travelDocScope?.needed === false) return '';
+  if(!hasTravel) return '';
+  let cards = '';
+  TRAVEL_DOC_ITEM_KEYS.forEach(k => { if(items[k]) cards += renderCustomerTravelDocCard(b, k); });
+  if(!cards) return '';
+  return '<div class="services-section-head">Travel documentation</div>'
+    + renderCustomerTravelRequestBanner(b)
+    + cards;
+}
+function renderPostInterviewCustomer(b){
+  const rt = b.requestTracking || {};
+  const items = getEffectiveTravelDocItems(b);
+  const st = rt.requestStatus;
+  const travelOnly = bookingIsTravelDocOnly(b);
+  const rsIdx = requestStatusIndex(st);
+  const showPost = travelOnly
+    ? (rsIdx >= requestStatusIndex('DOCUMENTS_SENT') || ['POST_INTERVIEW','COMPLETED','VISA_REJECTED'].includes(st))
+    : ['INTERVIEW_DONE','POST_INTERVIEW','VISA_REJECTED','COMPLETED'].includes(st);
+  if(!showPost) return '';
+  if(rt.travelDocScope?.needed === false){
+    return '<div class="card"><div class="card-title">After your interview</div>'
+      + '<div class="svi-banner">Travel documentation was not purchased from SchengenVisaItinerary. No flight, hotel, or insurance cancellations are required from our side.</div></div>';
+  }
+  const pi = rt.postInterview || {};
+  const vi = b.visaInterview;
+  const tasks = [];
+  if(items.hotel){
+    tasks.push({
+      title:'Hotel reservation',
+      desc: pi.hotelCancelled ? 'Cancellation completed' : 'Being cancelled — priority after interview',
+      done: !!pi.hotelCancelled,
+      priority: 1
+    });
+  }
+  if(items.flight){
+    tasks.push({
+      title:'Flight itinerary',
+      desc: pi.flightCancelled ? 'Cancellation completed' : 'Cancellation in progress',
+      done: !!pi.flightCancelled,
+      priority: 2
+    });
+  }
+  if(items.insurance && vi.interviewStatus === 'REJECTED'){
+    tasks.push({
+      title:'Travel insurance',
+      desc: pi.insuranceCancelled ? 'Policy cancellation completed' : 'Insurance cancellation being processed',
+      done: !!pi.insuranceCancelled,
+      priority: 3
+    });
+  }
+  if(!tasks.length) return '';
+  tasks.sort((a,b) => a.priority - b.priority);
+  let html = '<div class="card"><div class="card-title">Post-interview progress</div><div class="post-interview-list">';
+  tasks.forEach(t => {
+    html += '<div class="post-item '+(t.done?'done':'pending')+'">'
+      + '<div class="post-item-icon">'+(t.done?'✓':'◷')+'</div>'
+      + '<div><div class="post-item-title">'+esc(t.title)+'</div>'
+      + '<div class="post-item-desc">'+esc(t.desc)+'</div></div></div>';
+  });
+  return html + '</div></div>';
+}
+
+let customerServicesActiveTab = 'letters';
+let pendingTravelUploadFiles = {};
+let pendingVisaLetterUploadFiles = {};
+let expandedVisaLetterUploadKey = null;
+
+function switchCustomerServicesTab(tabId){
+  customerServicesActiveTab = tabId;
+  refreshCurrentStatus();
+}
+function toggleVisaLetterUpload(key){
+  if(!currentCode) return;
+  const booking = findBookingByCode(currentCode);
+  if(!booking) return;
+  const doc = (booking.requestTracking?.documents || []).find(d => d.key === key);
+  if(!doc || !canCustomerUploadVisaLetter(doc, booking)) return;
+  expandedVisaLetterUploadKey = expandedVisaLetterUploadKey === key ? null : key;
+  refreshCurrentStatus();
+}
+function setCustomerDocumentAvailability(key, willUpload){
+  if(!currentCode) return;
+  const booking = findBookingByCode(currentCode);
+  if(!booking) return;
+  const rt = booking.requestTracking || {};
+  ensureAllDocumentUploadFields(rt);
+  const doc = (rt.documents || []).find(d => d.key === key);
+  if(!doc || isDocNotRequired(doc)) return;
+  if(!getWorkflowUploadPolicy(booking).customerOptIn){
+    alert('Document choices are locked — your documents have been finalized for your interview.');
+    return;
+  }
+  doc.customerWillUpload = !!willUpload;
+  doc.customerWillUploadAt = new Date().toISOString();
+  if(willUpload && doc.status === 'PENDING') doc.status = 'IN_PROGRESS';
+  booking.timeline = booking.timeline || [];
+  booking.timeline.unshift({
+    at: doc.customerWillUploadAt,
+    title: doc.label + (willUpload ? ': customer will upload' : ': provided by team'),
+    detail: willUpload ? 'Customer confirmed they have this document and will upload it' : 'Customer does not have this — SchengenVisaItinerary will prepare',
+    actor: booking.customer || 'Customer'
+  });
+  if(willUpload) notifyAgentOfCustomerVisaLetterIntent(booking, key, doc.label);
+  expandedVisaLetterUploadKey = willUpload ? key : null;
+  saveBookingToStore(booking);
+  refreshCurrentStatus();
+}
+function notifyAgentOfCustomerVisaLetterIntent(booking, docKey, label){
+  try {
+    const alerts = JSON.parse(localStorage.getItem('svs_agent_alerts') || '[]');
+    alerts.unshift({
+      id: 'cust-vl-intent-'+booking.code+'-'+docKey+'-'+Date.now(),
+      type: 'customer_visa_letter_upload',
+      bookingCode: booking.code,
+      assignee: booking.employee && booking.employee !== '—' ? booking.employee : 'Unassigned',
+      title: 'Customer will upload '+label+' — '+booking.customer,
+      body: booking.customer+' ('+booking.code+') will provide '+label+' themselves.',
+      at: new Date().toISOString(),
+      read: false
+    });
+    if(alerts.length > 80) alerts.length = 80;
+    localStorage.setItem('svs_agent_alerts', JSON.stringify(alerts));
+  } catch(e) {}
+}
+function renderCustomerVisaLetterUploadCard(b, doc){
+  ensureDocumentUploadFields(doc);
+  const cust = doc.customerUpload;
+  const agent = doc.agentUpload;
+  const hasCust = !!(cust && cust.dataUrl);
+  const hasAgent = !!(agent && agent.dataUrl);
+  const pending = pendingVisaLetterUploadFiles[doc.key];
+  const stLbl = customerVisaLetterStatusLabel(doc);
+  const stCls = customerVisaLetterStatusClass(doc);
+  const needsAsk = needsCustomerDocumentAvailabilityAnswer(doc, b);
+  const canUpload = canCustomerUploadVisaLetter(doc, b);
+  const workflowLocked = isCustomerWorkflowLocked(b) && !canUpload && !needsAsk && !hasAgent && !hasCust;
+  const expanded = canUpload && expandedVisaLetterUploadKey === doc.key;
+  let extra = '';
+  if(workflowLocked){
+    extra += '<div class="vl-doc-extra" style="color:var(--txt-3);">Documents are finalized for your interview.</div>';
+  }
+  if(hasAgent && doc.status === 'SENT'){
+    extra += '<div class="vl-doc-extra"><a href="'+agent.dataUrl+'" target="_blank" rel="noopener">Download from us</a></div>';
+  } else if(hasCust && doc.status === 'SENT' && cust.reviewStatus === 'ACCEPTED'){
+    extra += '<div class="vl-doc-extra"><a href="'+cust.dataUrl+'" target="_blank" rel="noopener">View your document</a></div>';
+  }
+  if(hasCust && cust.reviewStatus === 'PENDING'){
+    extra += '<div class="vl-doc-extra"><a href="'+cust.dataUrl+'" target="_blank" rel="noopener">View your upload</a> · awaiting team review</div>';
+  } else if(hasCust && cust.reviewStatus === 'REJECTED'){
+    extra += '<div class="vl-doc-extra" style="color:#92400E;">'+(cust.reviewNote ? esc(cust.reviewNote) : 'Please upload the correct document when status is Ready again.')+'</div>';
+  } else if(hasCust && doc.status !== 'SENT'){
+    extra += '<div class="vl-doc-extra"><a href="'+cust.dataUrl+'" target="_blank" rel="noopener">View your upload</a>'
+      + (cust.notes ? ' · <span style="color:var(--txt-3);">'+esc(cust.notes)+'</span>' : '')
+      + '</div>';
+  }
+  const uploadIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
+  let html = '<div class="vl-doc-row">'
+    + '<div class="vl-doc-info">'
+    + '<div class="vl-doc-title">'+esc(doc.label)+'</div>'
+    + '<div class="vl-doc-sub">Visa letter document</div>'
+    + '<div class="vl-doc-status '+stCls+'">Status: <strong>'+esc(stLbl)+'</strong></div>'
+    + extra
+    + (doc.customerWillUpload === true && !hasCust && !needsAsk ? '<div class="vl-doc-self-note">You chose to upload this document</div>' : '')
+    + (needsAsk ? '<div class="vl-doc-ask"><div class="vl-doc-ask-q">Do you have this document available?</div>'
+      + '<div class="vl-doc-ask-btns">'
+      + '<button type="button" class="btn btn-primary btn-sm" onclick="setCustomerDocumentAvailability(\''+doc.key+'\',true)">Yes, I will upload</button>'
+      + '<button type="button" class="btn btn-secondary btn-sm" onclick="setCustomerDocumentAvailability(\''+doc.key+'\',false)">No, from your team</button>'
+      + '</div></div>' : '')
+    + '</div>'
+    + (canUpload ? '<button type="button" class="vl-upload-btn'+(expanded?' active':'')+'" onclick="toggleVisaLetterUpload(\''+doc.key+'\')" title="Upload your document" aria-label="Upload document">'+uploadIcon+'</button>' : '')
+    + '</div>';
+  if(expanded){
+    const zoneId = 'vl-upload-zone-'+doc.key;
+    const inputId = 'vl-upload-input-'+doc.key;
+    const notesId = 'vl-upload-notes-'+doc.key;
+    html += '<div class="vl-doc-upload-panel">'
+      + '<label class="file-upload-zone'+(pending?' has-file':'')+'" id="'+zoneId+'" for="'+inputId+'">'
+      + (pending ? '✓ <strong>'+esc(pending.name)+'</strong> ready — click Submit below' : '📎 Click to choose PDF or image (max 800 KB)')
+      + '</label>'
+      + '<input type="file" id="'+inputId+'" accept=".pdf,.jpg,.jpeg,.png,.webp" style="display:none;" onchange="handleCustomerVisaLetterFileSelect(\''+doc.key+'\',this)"/>'
+      + '<div style="margin-top:10px;"><label class="form-label">Notes (optional)</label>'
+      + '<textarea id="'+notesId+'" class="form-input" style="min-height:44px;resize:vertical;padding:8px;font-size:12px;" placeholder="Any details…"></textarea></div>'
+      + '<button type="button" class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="submitCustomerVisaLetterUpload(\''+doc.key+'\')">Submit upload</button>'
+      + '</div>';
+  }
+  return html;
+}
+function renderCustomerVisaLettersPanel(b, docSum){
+  const rt = b.requestTracking || {};
+  ensureAllDocumentUploadFields(rt);
+  const deliverables = getDeliverableServiceItems(b);
+  const visaSvc = deliverables.filter(d => ['appointment','application'].includes(d.type));
+  const visibleDocs = getCustomerVisibleVisaLetterDocs(rt);
+  let html = '';
+  if(docSum.total){
+    html += '<div style="font-size:12px;color:var(--txt-3);margin-bottom:12px;padding:8px 10px;background:var(--surface-2);border-radius:6px;">'
+      + '<strong>'+docSum.sent+' / '+docSum.total+'</strong> delivered to you'
+      + (docSum.anyInPrep ? ' · '+docSum.inPrep+' still in preparation' : '')
+      + '</div>';
+  }
+  if(visaSvc.length){
+    html += '<div class="services-section-head" style="margin-top:0;">Visa services</div>';
+    visaSvc.forEach(item => {
+      let extra = '';
+      if(item.type === 'appointment' && item.datetime)
+        extra = ' <span style="font-size:11px;color:var(--txt-3);">('+formatDateShort(item.datetime.slice(0,10))+')</span>';
+      html += '<div class="service-row"><div class="service-icon visa">'+(item.type==='appointment'?'📅':'📋')+'</div>'
+        + '<div class="service-name">'+esc(item.label)+extra+'</div>'
+        + '<div class="service-status '+customerServiceStatusClass(item.status)+'">'+esc(customerServiceStatusLabel(item.status))+'</div></div>';
+    });
+  }
+  if(visibleDocs.length){
+    const needsAnyAnswer = visibleDocs.some(needsCustomerDocumentAvailabilityAnswer);
+    html += '<div class="services-section-head">Visa letter documents</div>';
+    if(needsAnyAnswer){
+      html += '<div class="visa-letters-note" style="margin-bottom:12px;"><strong>Do you already have any of these documents?</strong> For each item below, tell us if you will upload it yourself. Upload is only available for documents you select <strong>Yes, I will upload</strong>.</div>';
+    }
+    visibleDocs.forEach(doc => { html += renderCustomerVisaLetterUploadCard(b, doc); });
+  } else if(!visaSvc.length){
+    html += '<div style="font-size:13px;color:var(--txt-3);">No visa letter documents are required on this request.</div>';
+  } else {
+    html += '<div style="font-size:13px;color:var(--txt-3);margin-top:8px;">No additional visa letter documents are required — your agent marked all letter types as not required.</div>';
+  }
+  return html;
+}
+function renderCustomerExternalUploadCard(b, key){
+  const rt = b.requestTracking || {};
+  const uploads = ensureCustomerTravelUploads(rt);
+  const meta = TRAVEL_DOC_META[key];
+  const up = uploads[key];
+  const hasFile = !!(up && up.dataUrl);
+  const pending = pendingTravelUploadFiles[key];
+  let body = '';
+  if(hasFile){
+    body += '<div style="font-size:12px;color:var(--txt-2);margin-bottom:10px;">'
+      + '<strong>Uploaded:</strong> '+esc(up.name)+' · '+formatDateShort((up.uploadedAt||'').slice(0,10))
+      + (up.notes ? '<br/><span style="color:var(--txt-3);">Notes: '+esc(up.notes)+'</span>' : '')
+      + '</div>'
+      + '<a href="'+up.dataUrl+'" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="text-decoration:none;margin-bottom:10px;display:inline-block;">View uploaded file</a><br/>';
+  }
+  const zoneId = 'travel-upload-zone-'+key;
+  const inputId = 'travel-upload-input-'+key;
+  const notesId = 'travel-upload-notes-'+key;
+  body += '<label class="file-upload-zone'+(pending?' has-file':'')+'" id="'+zoneId+'" for="'+inputId+'">'
+    + (pending ? '✓ <strong>'+esc(pending.name)+'</strong> ready — click Submit below' : (hasFile ? '📎 Click to replace file (PDF or image, max 800 KB)' : '📎 Click to upload PDF or image (max 800 KB)'))
+    + '</label>'
+    + '<input type="file" id="'+inputId+'" accept=".pdf,.jpg,.jpeg,.png,.webp" style="display:none;" onchange="handleCustomerTravelDocFileSelect(\''+key+'\',this)"/>'
+    + '<div style="margin-top:10px;"><label class="form-label">Notes for our team (optional)</label>'
+    + '<textarea id="'+notesId+'" class="form-input" style="min-height:52px;resize:vertical;padding:8px;font-size:12px;" placeholder="Booking reference, portal name, or other details…">'+(hasFile && up.notes ? esc(up.notes) : '')+'</textarea></div>'
+    + '<button type="button" class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="submitCustomerTravelUpload(\''+key+'\')">'+(hasFile?'Replace upload':'Submit upload')+'</button>';
+  return '<div class="cust-upload-card '+key+'"><div class="cust-upload-header">'
+    + '<div style="display:flex;align-items:center;gap:10px;"><span style="font-size:20px;">'+meta.icon+'</span>'
+    + '<div><div style="font-weight:800;font-size:14px;">'+esc(meta.title)+'</div>'
+    + '<div style="font-size:11px;color:var(--txt-3);">'+esc(TRAVEL_DOC_ITEM_LABELS[key])+'</div></div></div>'
+    + '<span class="cust-upload-status '+(hasFile?'done':'pending')+'">'+(hasFile?'Uploaded':'Pending')+'</span>'
+    + '</div><div class="cust-upload-body">'+body+'</div></div>';
+}
+function renderCustomerSviTravelPanel(b){
+  const svi = getSviManagedTravelItems(b);
+  const hasSvi = !!(svi.flight || svi.hotel || svi.insurance);
+  if(!hasSvi) return '';
+  const sviLabels = TRAVEL_DOC_ITEM_KEYS.filter(k => svi[k]).map(k => TRAVEL_DOC_META[k].title).join(', ');
+  let cards = '';
+  TRAVEL_DOC_ITEM_KEYS.forEach(k => { if(svi[k]) cards += renderCustomerTravelDocCard(b, k); });
+  if(!cards) return '';
+  return '<div class="services-section-head" style="margin-top:0;">Provided by SchengenVisaItinerary</div>'
+    + '<div style="font-size:12px;color:var(--txt-3);margin-bottom:12px;">We booked: <strong>'+esc(sviLabels)+'</strong>. Details below.</div>'
+    + cards;
+}
+function renderCustomerExternalTravelUploadPanel(b, opts){
+  const skipNote = opts && opts.skipNote;
+  const custReq = getCustomerManagedTravelItems(b);
+  const keys = TRAVEL_DOC_ITEM_KEYS.filter(k => custReq[k]);
+  const sum = getCustomerTravelUploadSummary(b);
+  const hybrid = isHybridTravelDocBooking(b);
+  if(!keys.length){
+    return '<div style="font-size:13px;color:var(--txt-3);">No self-arranged travel documentation required — all items are from SchengenVisaItinerary.</div>';
+  }
+  const chips = keys.map(k => {
+    const m = TRAVEL_DOC_META[k];
+    return '<span class="td-request-chip '+k+'">'+m.icon+' '+esc(TRAVEL_DOC_ITEM_LABELS[k])+'</span>';
+  }).join('');
+  let cards = keys.map(k => renderCustomerExternalUploadCard(b, k)).join('');
+  const custLabels = keys.map(k => TRAVEL_DOC_META[k].title).join(', ');
+  const note = skipNote ? '' : (hybrid
+    ? '<div class="external-travel-note"><strong>Upload the items you arranged yourself</strong> — '+esc(custLabels)+' were not purchased from SchengenVisaItinerary. SchengenVisaItinerary-provided items are shown above.</div>'
+    : '<div class="external-travel-note"><strong>You are arranging travel documentation yourself</strong> — not purchased from SchengenVisaItinerary. Please upload your documents below so our team can review them for your visa application.</div>');
+  return note
+    + '<div class="td-request-chips" style="margin-bottom:12px;">'+chips+'</div>'
+    + '<div style="font-size:12px;color:var(--txt-3);margin-bottom:12px;padding:8px 10px;background:var(--surface-2);border-radius:6px;"><strong>'+sum.received+' / '+sum.required+'</strong> uploads submitted</div>'
+    + cards;
+}
+function renderCustomerTravelDocumentationTab(b){
+  const sviPanel = renderCustomerSviTravelPanel(b);
+  const custPanel = renderCustomerExternalTravelUploadPanel(b, {skipNote: !!sviPanel});
+  if(sviPanel && custPanel){
+    return sviPanel
+      + '<div class="services-section-head">Arranged by you — upload here</div>'
+      + '<div style="font-size:12px;color:var(--txt-3);margin-bottom:12px;">Upload only the items you booked yourself (not from SchengenVisaItinerary) — flight, hotel, and/or insurance as applicable.</div>'
+      + custPanel;
+  }
+  if(sviPanel) return sviPanel;
+  return custPanel;
+}
+function renderCustomerServicesSection(b, docSum){
+  const external = isExternalTravelDocBooking(b);
+  const hasCustomerTravel = hasCustomerManagedTravel(b);
+  const svi = getSviManagedTravelItems(b);
+  const hasSviTravel = !!(svi.flight || svi.hotel || svi.insurance);
+  const showServiceTabs = !!(b.services?.visa);
+  if(showServiceTabs){
+    const tabs = [
+      {id:'letters', label:'Visa letters & services'},
+      {id:'customer_travel', label:'Travel documentation for visa'}
+    ];
+    if(!tabs.find(t => t.id === customerServicesActiveTab)){
+      const sum = getCustomerTravelUploadSummary(b);
+      if(hasCustomerTravel && sum.received < sum.required) customerServicesActiveTab = 'customer_travel';
+      else if(external) customerServicesActiveTab = 'customer_travel';
+      else customerServicesActiveTab = 'letters';
+    }
+    const tabBar = '<div class="rt-doc-tabs">'+tabs.map(t =>
+      '<button type="button" class="rt-doc-tab'+(t.id===customerServicesActiveTab?' active':'')+'" onclick="switchCustomerServicesTab(\''+t.id+'\')">'+esc(t.label)+'</button>'
+    ).join('')+'</div>';
+    const lettersPanel = '<div class="rt-doc-tab-panel'+(customerServicesActiveTab==='letters'?' active':'')+'">'+renderCustomerVisaLettersPanel(b, docSum)+'</div>';
+    const travelPanel = '<div class="rt-doc-tab-panel'+(customerServicesActiveTab==='customer_travel'?' active':'')+'">'+renderCustomerTravelDocumentationTab(b)+'</div>';
+    return tabBar + lettersPanel + travelPanel;
+  }
+  let html = '';
+  const deliverables = getDeliverableServiceItems(b);
+  if(docSum.total){
+    html += '<div style="font-size:12px;color:var(--txt-3);margin-bottom:12px;padding:8px 10px;background:var(--surface-2);border-radius:6px;">'
+      + '<strong>'+docSum.sent+' / '+docSum.total+'</strong> delivered to you'
+      + (docSum.anyInPrep ? ' · '+docSum.inPrep+' still in preparation' : '')
+      + '</div>';
+  }
+  html += renderCustomerTravelDocumentationSection(b);
+  const visaDeliverables = deliverables.filter(d => !['flight','hotel','insurance'].includes(d.type));
+  if(visaDeliverables.length){
+    html += '<div class="services-section-head">Visa letters &amp; services</div>';
+    const iconMap = {appointment:'visa',application:'visa',doc:'doc'};
+    const emojiMap = {appointment:'📅',application:'📋',doc:'📄'};
+    visaDeliverables.forEach(item => {
+      const iconCls = iconMap[item.type] || 'doc';
+      const emoji = emojiMap[item.type] || '📄';
+      const lbl = customerServiceStatusLabel(item.status);
+      const cls = customerServiceStatusClass(item.status);
+      let extra = '';
+      if(item.type === 'appointment' && item.datetime)
+        extra = ' <span style="font-size:11px;color:var(--txt-3);">('+formatDateShort(item.datetime.slice(0,10))+')</span>';
+      html += '<div class="service-row"><div class="service-icon '+iconCls+'">'+emoji+'</div>'
+        + '<div class="service-name">'+esc(item.label)+extra+'</div>'
+        + '<div class="service-status '+cls+'">'+esc(lbl)+'</div></div>';
+    });
+  }
+  if(!deliverables.length){
+    html += '<div style="font-size:13px;color:var(--txt-3);">No active services on this request yet.</div>';
+  }
+  return html;
+}
+function handleCustomerTravelDocFileSelect(key, input){
+  const file = input && input.files && input.files[0];
+  if(!file) return;
+  if(file.size > 800000){ alert('File is too large. Please upload a file under 800 KB.'); input.value = ''; return; }
+  const reader = new FileReader();
+  reader.onload = function(e){
+    pendingTravelUploadFiles[key] = {name:file.name, type:file.type, size:file.size, dataUrl:e.target.result};
+    const zone = document.getElementById('travel-upload-zone-'+key);
+    if(zone){
+      zone.classList.add('has-file');
+      zone.innerHTML = '✓ <strong>'+esc(file.name)+'</strong> ready — click Submit below';
+    }
+  };
+  reader.readAsDataURL(file);
+}
+function notifyAgentOfCustomerUpload(booking, type){
+  try {
+    const alerts = JSON.parse(localStorage.getItem('svs_agent_alerts') || '[]');
+    const label = TRAVEL_DOC_META[type]?.title || type;
+    alerts.unshift({
+      id: 'cust-travel-upload-'+booking.code+'-'+type+'-'+Date.now(),
+      type: 'customer_travel_upload',
+      bookingCode: booking.code,
+      assignee: booking.employee && booking.employee !== '—' ? booking.employee : 'Unassigned',
+      title: 'Customer uploaded '+label+' — '+booking.customer,
+      body: booking.customer+' ('+booking.code+') uploaded '+label+' on the status page.',
+      at: new Date().toISOString(),
+      read: false
+    });
+    if(alerts.length > 80) alerts.length = 80;
+    localStorage.setItem('svs_agent_alerts', JSON.stringify(alerts));
+  } catch(e) {}
+}
+function handleCustomerVisaLetterFileSelect(key, input){
+  const file = input && input.files && input.files[0];
+  if(!file) return;
+  if(file.size > 800000){ alert('File is too large. Please upload a file under 800 KB.'); input.value = ''; return; }
+  const reader = new FileReader();
+  reader.onload = function(e){
+    pendingVisaLetterUploadFiles[key] = {name:file.name, type:file.type, size:file.size, dataUrl:e.target.result};
+    const zone = document.getElementById('vl-upload-zone-'+key);
+    if(zone){
+      zone.classList.add('has-file');
+      zone.innerHTML = '✓ <strong>'+esc(file.name)+'</strong> ready — click Submit below';
+    }
+  };
+  reader.readAsDataURL(file);
+}
+function notifyAgentOfCustomerVisaLetterUpload(booking, docKey, label){
+  try {
+    const alerts = JSON.parse(localStorage.getItem('svs_agent_alerts') || '[]');
+    alerts.unshift({
+      id: 'cust-vl-upload-'+booking.code+'-'+docKey+'-'+Date.now(),
+      type: 'customer_visa_letter_upload',
+      bookingCode: booking.code,
+      assignee: booking.employee && booking.employee !== '—' ? booking.employee : 'Unassigned',
+      title: 'Customer uploaded '+label+' — '+booking.customer,
+      body: booking.customer+' ('+booking.code+') uploaded '+label+' under Visa letters & services.',
+      at: new Date().toISOString(),
+      read: false
+    });
+    if(alerts.length > 80) alerts.length = 80;
+    localStorage.setItem('svs_agent_alerts', JSON.stringify(alerts));
+  } catch(e) {}
+}
+function submitCustomerVisaLetterUpload(key){
+  if(!currentCode) return;
+  const booking = findBookingByCode(currentCode);
+  if(!booking) return;
+  const rt = booking.requestTracking || {};
+  ensureAllDocumentUploadFields(rt);
+  const doc = (rt.documents || []).find(d => d.key === key);
+  if(!doc || isDocNotRequired(doc)){
+    alert('This document is not required for your request.');
+    return;
+  }
+  if(!canCustomerUploadVisaLetter(doc, booking)){
+    alert(getWorkflowUploadPolicy(booking).customerLetters ? 'Please select "Yes, I will upload" for this document first.' : 'Uploads are locked at this stage of your request.');
+    return;
+  }
+  const pending = pendingVisaLetterUploadFiles[key];
+  const existing = doc.customerUpload;
+  if(!pending && !(existing && existing.dataUrl)){
+    alert('Please select a file to upload first.');
+    return;
+  }
+  const notesEl = document.getElementById('vl-upload-notes-'+key);
+  const notes = notesEl ? notesEl.value.trim() : '';
+  if(pending){
+    doc.customerUpload = {
+      name: pending.name,
+      type: pending.type,
+      size: pending.size,
+      dataUrl: pending.dataUrl,
+      uploadedAt: new Date().toISOString(),
+      notes: notes || null,
+      reviewStatus: 'PENDING',
+      reviewedAt: null,
+      reviewNote: null
+    };
+    doc.status = 'IN_PROGRESS';
+  } else if(existing){
+    existing.notes = notes || null;
+  }
+  booking.timeline = booking.timeline || [];
+  booking.timeline.unshift({
+    at: new Date().toISOString(),
+    title: 'Customer uploaded '+doc.label,
+    detail: (pending ? pending.name : existing.name)+(notes ? ' — '+notes : ''),
+    actor: booking.customer || 'Customer'
+  });
+  notifyAgentOfCustomerVisaLetterUpload(booking, key, doc.label);
+  delete pendingVisaLetterUploadFiles[key];
+  expandedVisaLetterUploadKey = null;
+  saveBookingToStore(booking);
+  refreshCurrentStatus();
+}
+function submitCustomerTravelUpload(type){
+  if(!currentCode) return;
+  const booking = findBookingByCode(currentCode);
+  if(!booking) return;
+  const custReq = getCustomerManagedTravelItems(booking);
+  if(!custReq[type]){ alert('This document type is not required for your request — it may be provided by SchengenVisaItinerary.'); return; }
+  const pending = pendingTravelUploadFiles[type];
+  const existing = ensureCustomerTravelUploads(booking.requestTracking)?.[type];
+  if(!pending && !(existing && existing.dataUrl)){
+    alert('Please select a file to upload first.');
+    return;
+  }
+  const rt = booking.requestTracking || {};
+  ensureCustomerTravelUploads(rt);
+  const notesEl = document.getElementById('travel-upload-notes-'+type);
+  const notes = notesEl ? notesEl.value.trim() : '';
+  if(pending){
+    rt.customerTravelUploads[type] = {
+      name: pending.name,
+      type: pending.type,
+      size: pending.size,
+      dataUrl: pending.dataUrl,
+      uploadedAt: new Date().toISOString(),
+      notes: notes || null
+    };
+  } else if(existing){
+    existing.notes = notes || null;
+    existing.uploadedAt = existing.uploadedAt || new Date().toISOString();
+  }
+  const label = TRAVEL_DOC_META[type]?.title || type;
+  booking.timeline = booking.timeline || [];
+  booking.timeline.unshift({
+    at: new Date().toISOString(),
+    title: 'Customer uploaded '+label,
+    detail: (pending ? pending.name : existing.name)+(notes ? ' — '+notes : ''),
+    actor: booking.customer || 'Customer'
+  });
+  notifyAgentOfCustomerUpload(booking, type);
+  delete pendingTravelUploadFiles[type];
+  saveBookingToStore(booking);
+  refreshCurrentStatus();
+}
+
+/* ── Render status page ── */
+function renderStatusPage(b){
+  if(enableCustomerReviewForGranted(b)) saveBookingToStore(b);
+  const rt = b.requestTracking || {};
+  const vi = b.visaInterview || {};
+  const reqMeta = REQUEST_STATUS_META[rt.requestStatus] || {label:'Processing',badge:'badge-inactive',desc:''};
+  const docSum = getIndividualDocsSummary(b);
+  let msg = CUSTOMER_STATUS_MESSAGES[rt.requestStatus] || 'We are processing your request.';
+  if(vi.autoCancelledAt){
+    const cancelDate = getOutcomeCancelDate(b) || vi.autoCancelledAt.slice(0,10);
+    msg = 'Interview was '+formatDateShort(vi.interviewDate||'')+'. We waited '+OUTCOME_RESPONSE_DAYS+' days for your Granted/Rejected update. With no response, all documents were auto-cancelled on '+formatDateShort(cancelDate)+'.';
+  } else if(docSum.anySent && !docSum.allSent)
+    msg = docSum.sent + ' of ' + docSum.total + ' items have been sent to you. We are preparing the remaining documents and services.';
+  else if(docSum.allSent && requestStatusIndex(rt.requestStatus) <= requestStatusIndex('DOCUMENTS_SENT'))
+    msg = CUSTOMER_STATUS_MESSAGES.DOCUMENTS_SENT || msg;
+  const msgCls = getStatusMessageClass(rt.requestStatus);
+  const steps = getCustomerStepperState(b);
+  const items = getEffectiveTravelDocItems(b);
+  const alerts = getCustomerAlerts(b);
+
+  /* Stepper */
+  let stepper = '<div class="customer-request-stepper">';
+  steps.forEach(s => {
+    stepper += '<div class="customer-request-step '+s.state+'"><div class="crs-dot"></div><div>'+esc(s.lbl)+'</div></div>';
+  });
+  stepper += '</div>';
+
+  /* Summary bar */
+  const visaLbl = VISA_STATUS_LABEL[vi.interviewStatus] || 'Not set';
+  const visaCls = VISA_STATUS_CLASS[vi.interviewStatus] || 'badge-inactive';
+  const interviewLine = vi.interviewDate ? formatDateShort(vi.interviewDate) : 'Not confirmed yet';
+  const idays = vi.interviewDate ? daysUntilDate(vi.interviewDate) : null;
+  let interviewExtra = '';
+  if(vi.interviewStatus === 'SCHEDULED' && idays === 2) interviewExtra = ' · Document check due';
+  if(vi.interviewStatus === 'SCHEDULED' && idays === 1) interviewExtra = ' · Tomorrow';
+  if(vi.interviewStatus === 'SCHEDULED' && idays !== null && idays < 0) interviewExtra = ' · Outcome pending';
+  if(vi.interviewStatus === 'REJECTED' && vi.rejectionReason) interviewExtra = '';
+  const payLbl = PAYMENT_LABEL[b.status] || b.status;
+
+  let html = renderCustomerCongratulations(b);
+  html += renderCustomerReviewSection(b);
+  html += renderCustomerInterviewOutcomeSection(b);
+
+  let summaryExtras = '';
+  if(vi.interviewStatus === 'REJECTED' && (vi.rejectionReason || vi.customerRejectionNotes)){
+    summaryExtras += '<div class="rt-summary-grid rt-summary-full"><div class="rt-summary-card" style="border-color:#FECACA;background:#FFF1F2;"><div class="rt-summary-label">Rejection reason'+(vi.outcomeConfirmedBy==='customer'?' (from you)':'')+'</div><div class="rt-summary-desc" style="color:#991B1B;">'+esc(vi.rejectionReason||vi.customerRejectionNotes)+'</div>'
+      +(vi.customerRejectionDocument ? '<div class="rt-summary-desc" style="color:#991B1B;">📎 '+esc(vi.customerRejectionDocument.name)+' uploaded</div>' : '')
+      +'</div></div>';
+  }
+  if(vi.autoCancelledAt){
+    summaryExtras += '<div class="rt-summary-grid rt-summary-full"><div class="rt-summary-card" style="border-color:#FECACA;background:#FFF1F2;"><div class="rt-summary-label">Documents auto-cancelled</div><div class="rt-summary-desc" style="color:#991B1B;">Interview '+esc(formatDateShort(vi.interviewDate||''))+' — no update within '+OUTCOME_RESPONSE_DAYS+' days. Cancelled '+esc(formatDateShort(getOutcomeCancelDate(b)||vi.autoCancelledAt.slice(0,10)))+'.</div></div></div>';
+  }
+  if(rt.refund?.reason && (rt.requestStatus === 'REQUEST_REFUND' || rt.requestStatus === 'REFUNDED' || rt.refund?.status === 'REQUESTED' || rt.refund?.status === 'REFUNDED')){
+    summaryExtras += '<div class="rt-summary-grid rt-summary-full"><div class="rt-summary-card" style="border-color:#FDE68A;background:#FFFBEB;"><div class="rt-summary-label">Refund reason</div><div class="rt-summary-desc" style="color:#92400E;">'+esc(rt.refund.reason)+'</div></div></div>';
+  }
+
+  html += '<div class="card">'
+    + '<div class="card-title">Current status</div>'
+    + '<div class="rt-summary-stack">'
+    + '<div class="rt-summary-grid">'
+    + '<div class="rt-summary-card"><div class="rt-summary-label">Request progress</div>'
+    + '<div class="rt-summary-value"><span class="badge '+reqMeta.badge+'">'+esc(reqMeta.label)+'</span></div>'
+    + '<div class="rt-summary-desc">'+esc(reqMeta.desc)+'</div></div>'
+    + '<div class="rt-summary-card rt-summary-card--visa"><div class="rt-summary-label">Visa interview</div>'
+    + '<div class="rt-summary-value"><span class="badge '+visaCls+'">'+esc(visaLbl)+'</span></div>'
+    + '<div class="rt-summary-meta">Date: '+esc(interviewLine)+esc(interviewExtra)+'</div>'
+    + (vi.outcomeUpdateRemark ? '<div class="rt-summary-outcome '+(vi.outcomeConfirmedBy==='customer'?'rt-summary-outcome--customer':'rt-summary-outcome--agent')+'">'+esc(vi.outcomeUpdateRemark)+'</div>' : '')
+    + '</div>'
+    + '</div>'
+    + summaryExtras
+    + '<div class="rt-summary-grid rt-summary-full">'
+    + '<div class="rt-summary-card rt-summary-card--payment"><div class="rt-summary-label">Payment</div>'
+    + '<div class="rt-summary-value"><span class="badge badge-completed">'+esc(payLbl)+'</span></div>'
+    + '<div class="rt-summary-desc">Payment status is separate from your visa request progress.</div></div>'
+    + '</div>'
+    + '</div>'
+    + '<div class="rt-journey-label">Your journey</div>'
+    + stepper
+    + '<div class="status-message '+msgCls+'">'+esc(msg)+'</div>'
+    + '</div>';
+
+  /* Alerts */
+  if(alerts.length){
+    html += '<div class="card"><div class="card-title">Updates &amp; actions</div>';
+    alerts.forEach(a => {
+      html += '<div class="request-alert request-alert--'+a.severity+'"><strong>'+esc(a.title)+'</strong><br/>'+esc(a.detail);
+      if(a.severity === 'action' && !rt.interviewDateConfirmed && requestStatusIndex(rt.requestStatus) >= requestStatusIndex('DOCUMENTS_SENT')){
+        html += '<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">'
+          + '<input type="date" id="confirm-interview-date" class="form-input" style="max-width:180px;padding:8px;font-size:12px;" />'
+          + '<button type="button" class="btn btn-primary btn-sm" onclick="confirmInterviewDate()">Confirm date</button></div>';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+  }
+
+  /* Services — tabbed when external travel docs; otherwise combined view */
+  html += '<div class="card"><div class="card-title">Your services &amp; documents</div>';
+  html += renderCustomerServicesSection(b, docSum);
+  html += '</div>';
+
+  /* Post-interview */
+  html += renderPostInterviewCustomer(b);
+
+  /* Timeline */
+  html += '<div class="card"><div class="card-title">Activity timeline</div><div class="timeline">';
+  const tl = b.timeline || [];
+  if(!tl.length){
+    html += '<div style="font-size:13px;color:var(--txt-3);">No activity recorded yet.</div>';
+  } else {
+    tl.slice().forEach(ev => {
+      html += '<div class="timeline-item"><div class="timeline-date">'+esc(formatTimelineDate(ev))+'</div>'
+        + '<div class="timeline-title">'+esc(ev.title)+'</div>'
+        + (ev.detail ? '<div class="timeline-detail">'+esc(ev.detail)+(ev.actor ? ' · '+esc(ev.actor) : '')+'</div>' : '')
+        + '</div>';
+    });
+  }
+  html += '</div></div>';
+
+  /* Help */
+  html += '<div class="card" style="background:var(--surface-2);">'
+    + '<div class="card-title">Need help?</div>'
+    + '<p style="font-size:13px;color:var(--txt-2);line-height:1.55;">Contact our support team at <strong>support@schengenvisaitinerary.com</strong> quoting reference <strong>#'+esc(b.code)+'</strong>.</p>'
+    + '</div>';
+
+  return html;
+}
+
+/* ── Lookup, live sync & navigation ── */
+let currentCode = null;
+let lastSyncedTs = 0;
+let syncTimer = null;
+
+function findBookingByCode(code){
+  const ref = String(code||'').trim().toUpperCase();
+  return loadAllBookingsFromStore().find(b => b.code.toUpperCase() === ref) || null;
+}
+
+function renderAvailableBookings(){
+  const el = document.getElementById('available-bookings-list');
+  if(!el) return;
+  const bookings = loadAllBookingsFromStore().filter(bookingQualifiesForVisaInterview);
+  if(!bookings.length){
+    el.innerHTML = '<span style="color:var(--txt-3);font-size:12px;">No requests found. Open <a href="cursor.html" class="admin-link">cursor.html</a> first to load bookings.</span>';
+    return;
+  }
+  el.innerHTML = bookings.slice(0, 24).map(b => {
+    const st = getRequestStatusLabel(b);
+    return '<button type="button" class="booking-chip" onclick="fillDemo(\''+esc(b.code)+'\')">'
+      + '<span class="booking-chip-code">'+esc(b.code)+'</span>'
+      + '<span class="booking-chip-meta">'+esc(b.customer)+' · '+esc(st)+'</span>'
+      + '</button>';
+  }).join('');
+}
+
+function fillDemo(code){
+  document.getElementById('ref-input').value = code;
+  handleLookup(new Event('submit'));
+}
+
+function handleLookup(e){
+  if(e && e.preventDefault) e.preventDefault();
+  const ref = document.getElementById('ref-input').value.trim().toUpperCase();
+  const errEl = document.getElementById('lookup-error');
+
+  if(!ref){
+    errEl.textContent = 'Please enter your request code (e.g. SVS-12345).';
+    errEl.classList.remove('hidden');
+    return;
+  }
+
+  const booking = findBookingByCode(ref);
+
+  if(!booking){
+    errEl.textContent = 'No request found for code '+ref+'. Check the code in the admin panel bookings list.';
+    errEl.classList.remove('hidden');
+    return;
+  }
+
+  if(!bookingQualifiesForVisaInterview(booking)){
+    errEl.textContent = 'This booking does not include visa services. Only visa requests can be tracked here.';
+    errEl.classList.remove('hidden');
+    return;
+  }
+
+  errEl.classList.add('hidden');
+  currentCode = booking.code;
+  pendingTravelUploadFiles = {};
+  pendingVisaLetterUploadFiles = {};
+  expandedVisaLetterUploadKey = null;
+  if(hasCustomerManagedTravel(booking) || isHybridTravelDocBooking(booking) || isExternalTravelDocBooking(booking)){
+    const sum = getCustomerTravelUploadSummary(booking);
+    const svi = getSviManagedTravelItems(booking);
+    const hasSvi = !!(svi.flight || svi.hotel || svi.insurance);
+    if(hasCustomerManagedTravel(booking) && sum.received < sum.required) customerServicesActiveTab = 'customer_travel';
+    else if(hasSvi) customerServicesActiveTab = 'customer_travel';
+    else customerServicesActiveTab = 'letters';
+  } else {
+    customerServicesActiveTab = 'letters';
+  }
+  ensureCustomerTravelUploads(booking.requestTracking);
+  lastSyncedTs = getStoreTimestamp();
+  showStatus(booking);
+  startLiveSync();
+  history.replaceState(null, '', '?ref='+encodeURIComponent(booking.code));
+}
+
+function showStatus(b){
+  document.getElementById('lookup-section').classList.add('hidden');
+  document.getElementById('status-section').classList.remove('hidden');
+  document.getElementById('display-ref').textContent = '#'+b.code+' · '+b.customer;
+  document.getElementById('display-meta').innerHTML =
+    '<span>Submitted: '+esc(b.date)+'</span>'
+    + '<span>Destination: '+esc(b.dest||'—')+'</span>'
+    + '<span>Payment: '+esc(PAYMENT_LABEL[b.status]||b.status)+'</span>';
+  document.getElementById('status-content').innerHTML = renderStatusPage(b);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showLookup(){
+  stopLiveSync();
+  currentCode = null;
+  document.getElementById('lookup-section').classList.remove('hidden');
+  document.getElementById('status-section').classList.add('hidden');
+  renderAvailableBookings();
+  history.replaceState(null, '', window.location.pathname);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function refreshCurrentStatus(){
+  if(!currentCode) return;
+  const booking = findBookingByCode(currentCode);
+  if(!booking) return;
+  checkAndApplyOutcomeAutoCancel(booking);
+  const fresh = findBookingByCode(currentCode) || booking;
+  selectedCustomerOutcome = null;
+  pendingRejectionDoc = null;
+  showStatus(fresh);
+  lastSyncedTs = getStoreTimestamp();
+}
+
+function startLiveSync(){
+  stopLiveSync();
+  syncTimer = setInterval(function(){
+    const ts = getStoreTimestamp();
+    if(ts && ts !== lastSyncedTs) refreshCurrentStatus();
+  }, 2000);
+}
+
+function stopLiveSync(){
+  if(syncTimer){ clearInterval(syncTimer); syncTimer = null; }
+}
+
+window.addEventListener('storage', function(e){
+  if(e.key === SVS_BOOKINGS_KEY || e.key === SVS_BOOKINGS_TS_KEY){
+    renderAvailableBookings();
+    if(currentCode) refreshCurrentStatus();
+  }
+});
+
+function confirmInterviewDate(){
+  if(!currentCode) return;
+  const booking = findBookingByCode(currentCode);
+  if(!booking) return;
+  const inp = document.getElementById('confirm-interview-date');
+  const val = inp && inp.value;
+  if(!val){ alert('Please select your interview date.'); return; }
+
+  booking.visaInterview = booking.visaInterview || {};
+  booking.visaInterview.interviewDate = val;
+  booking.visaInterview.interviewStatus = 'SCHEDULED';
+  booking.requestTracking = booking.requestTracking || {};
+  booking.requestTracking.interviewDateConfirmed = true;
+  booking.requestTracking.interviewExpectedDate = val;
+  booking.requestTracking.visaServices = booking.requestTracking.visaServices || {};
+  booking.requestTracking.visaServices.appointment = booking.requestTracking.visaServices.appointment || {status:'READY',datetime:null};
+  booking.requestTracking.visaServices.appointment.datetime = val + 'T10:30:00';
+  booking.requestTracking.visaServices.appointment.status = 'READY';
+  if(booking.requestTracking.requestStatus === 'DOCUMENTS_SENT'){
+    booking.requestTracking.requestStatus = 'AWAITING_INTERVIEW';
+  }
+  booking.timeline = booking.timeline || [];
+  booking.timeline.unshift({
+    at: new Date().toISOString(),
+    title: 'Interview date confirmed by customer',
+    detail: formatDateShort(val),
+    actor: 'Customer'
+  });
+  saveBookingToStore(booking);
+  refreshCurrentStatus();
+}
+
+renderAvailableBookings();
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  const ref = params.get('ref');
+  if(ref){
+    document.getElementById('ref-input').value = ref;
+    handleLookup(new Event('submit'));
+  }
+})();
+</script>
+</body>
+</html>
